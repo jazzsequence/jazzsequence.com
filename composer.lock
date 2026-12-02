@@ -53,16 +53,16 @@
         },
         {
             "name": "altis/browser-security",
-            "version": "2.2.1",
+            "version": "2.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/humanmade/altis-browser-security.git",
-                "reference": "82f1080b215528964074376a8519d63e41b691e4"
+                "reference": "70d7fddd43c12adc3c232ef8a65e3b995f3bac93"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/humanmade/altis-browser-security/zipball/82f1080b215528964074376a8519d63e41b691e4",
-                "reference": "82f1080b215528964074376a8519d63e41b691e4",
+                "url": "https://api.github.com/repos/humanmade/altis-browser-security/zipball/70d7fddd43c12adc3c232ef8a65e3b995f3bac93",
+                "reference": "70d7fddd43c12adc3c232ef8a65e3b995f3bac93",
                 "shasum": ""
             },
             "require": {
@@ -90,32 +90,32 @@
             "description": "Browser security utilities for WordPress/Altis",
             "support": {
                 "issues": "https://github.com/humanmade/altis-browser-security/issues",
-                "source": "https://github.com/humanmade/altis-browser-security/tree/2.2.1"
+                "source": "https://github.com/humanmade/altis-browser-security/tree/2.2.2"
             },
-            "time": "2026-05-22T16:25:44+00:00"
+            "time": "2026-10-02T10:23:33+00:00"
         },
         {
             "name": "altis/cms",
-            "version": "27.0.6",
+            "version": "29.0.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/humanmade/altis-cms.git",
-                "reference": "371db3fe5bdb5b6cbefb19d72c71a0875ab857f1"
+                "reference": "5590efb7b74960713b3fc9cf5e49db802137d68d"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/humanmade/altis-cms/zipball/371db3fe5bdb5b6cbefb19d72c71a0875ab857f1",
-                "reference": "371db3fe5bdb5b6cbefb19d72c71a0875ab857f1",
+                "url": "https://api.github.com/repos/humanmade/altis-cms/zipball/5590efb7b74960713b3fc9cf5e49db802137d68d",
+                "reference": "5590efb7b74960713b3fc9cf5e49db802137d68d",
                 "shasum": ""
             },
             "require": {
                 "10up/simple-local-avatars": "~2.7.11",
                 "altis/cms-installer": "^0.4.4",
-                "humanmade/asset-loader": "^0.8.0",
+                "humanmade/asset-loader": "^1.0.2",
                 "humanmade/clean-html": "^2.0.0",
-                "johnpbloch/wordpress": "7.0.4",
                 "php": ">=8.2",
-                "stuttter/wp-user-signups": "^5.0.2"
+                "roots/wordpress": "7.1.4",
+                "stuttter/wp-user-signups": "^5.1.1"
             },
             "type": "library",
             "extra": {
@@ -157,9 +157,9 @@
             "description": "CMS Module for Altis",
             "support": {
                 "issues": "https://github.com/humanmade/altis-cms/issues",
-                "source": "https://github.com/humanmade/altis-cms/tree/27.0.6"
+                "source": "https://github.com/humanmade/altis-cms/tree/29.0.0"
             },
-            "time": "2026-09-03T16:29:40+00:00"
+            "time": "2026-10-28T18:15:43+00:00"
         },
         {
             "name": "altis/cms-installer",
@@ -264,34 +264,33 @@
         },
         {
             "name": "automattic/jetpack-autoloader",
-            "version": "v5.0.23",
+            "version": "v6.0.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Automattic/jetpack-autoloader.git",
-                "reference": "d11b2d621035dcb920abce8ae09bebd5da5f9ff8"
+                "reference": "d7ac81dbe5c7ef4ad32fffe32a584d6b111b2440"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Automattic/jetpack-autoloader/zipball/d11b2d621035dcb920abce8ae09bebd5da5f9ff8",
-                "reference": "d11b2d621035dcb920abce8ae09bebd5da5f9ff8",
+                "url": "https://api.github.com/repos/Automattic/jetpack-autoloader/zipball/d7ac81dbe5c7ef4ad32fffe32a584d6b111b2440",
+                "reference": "d7ac81dbe5c7ef4ad32fffe32a584d6b111b2440",
                 "shasum": ""
             },
             "require": {
                 "composer-plugin-api": "^2.2",
-                "php": ">=7.2"
+                "php": ">=7.4"
             },
             "require-dev": {
-                "automattic/phpunit-select-config": "^1.0.9",
+                "automattic/phpunit-select-config": "^1.0.12",
                 "composer/composer": "^2.2",
                 "yoast/phpunit-polyfills": "^4.0.0"
             },
             "type": "composer-plugin",
             "extra": {
                 "class": "Automattic\\Jetpack\\Autoloader\\CustomAutoloaderPlugin",
-                "autotagger": true,
                 "mirror-repo": "Automattic/jetpack-autoloader",
                 "branch-alias": {
-                    "dev-trunk": "5.0.x-dev"
+                    "dev-trunk": "6.0.x-dev"
                 },
                 "changelogger": {
                     "link-template": "https://github.com/Automattic/jetpack-autoloader/compare/v${old}...v${new}"
@@ -322,9 +321,9 @@
                 "wordpress"
             ],
             "support": {
-                "source": "https://github.com/Automattic/jetpack-autoloader/tree/v5.0.23"
+                "source": "https://github.com/Automattic/jetpack-autoloader/tree/v6.0.4"
             },
-            "time": "2026-08-11T18:32:06+00:00"
+            "time": "2026-11-16T15:45:09+00:00"
         },
         {
             "name": "cmb2/cmb2",
@@ -682,16 +681,16 @@
         },
         {
             "name": "humanmade/asset-loader",
-            "version": "v0.8.0",
+            "version": "v1.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/humanmade/asset-loader.git",
-                "reference": "f91409a9a8fae5981a65e3017dbd58175b5bcac4"
+                "reference": "4aa6f509e5023fe0e25f3e60b2582fe61af6da18"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/humanmade/asset-loader/zipball/f91409a9a8fae5981a65e3017dbd58175b5bcac4",
-                "reference": "f91409a9a8fae5981a65e3017dbd58175b5bcac4",
+                "url": "https://api.github.com/repos/humanmade/asset-loader/zipball/4aa6f509e5023fe0e25f3e60b2582fe61af6da18",
+                "reference": "4aa6f509e5023fe0e25f3e60b2582fe61af6da18",
                 "shasum": ""
             },
             "require": {
@@ -712,22 +711,22 @@
             "description": "Utilities to seamlessly consume Webpack-bundled assets in WordPress themes & plugins.",
             "support": {
                 "issues": "https://github.com/humanmade/asset-loader/issues",
-                "source": "https://github.com/humanmade/asset-loader/tree/v0.8.0"
+                "source": "https://github.com/humanmade/asset-loader/tree/v1.0.2"
             },
-            "time": "2026-02-20T18:39:50+00:00"
+            "time": "2026-08-12T10:55:35+00:00"
         },
         {
             "name": "humanmade/asset-manager-framework",
-            "version": "0.13.6.2",
+            "version": "0.13.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/humanmade/asset-manager-framework.git",
-                "reference": "b465b3f3f128572c27c496c753844c5e5c41c51a"
+                "reference": "af44a6bf6cafcee20504d9342f96ccf43c5b2afd"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/humanmade/asset-manager-framework/zipball/b465b3f3f128572c27c496c753844c5e5c41c51a",
-                "reference": "b465b3f3f128572c27c496c753844c5e5c41c51a",
+                "url": "https://api.github.com/repos/humanmade/asset-manager-framework/zipball/af44a6bf6cafcee20504d9342f96ccf43c5b2afd",
+                "reference": "af44a6bf6cafcee20504d9342f96ccf43c5b2afd",
                 "shasum": ""
             },
             "require": {
@@ -760,9 +759,9 @@
             "homepage": "https://github.com/humanmade/asset-manager-framework/",
             "support": {
                 "issues": "https://github.com/humanmade/asset-manager-framework/issues",
-                "source": "https://github.com/humanmade/asset-manager-framework/tree/0.13.6.2"
+                "source": "https://github.com/humanmade/asset-manager-framework/tree/0.13.7"
             },
-            "time": "2026-02-25T10:47:49+00:00"
+            "time": "2026-11-23T09:17:24+00:00"
         },
         {
             "name": "humanmade/clean-html",
@@ -1395,16 +1394,16 @@
         },
         {
             "name": "johnbillion/args",
-            "version": "2.4.0",
+            "version": "2.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/johnbillion/args.git",
-                "reference": "823d6e64d538ac67ef0c3c1d332e4e548d625561"
+                "reference": "e75cff09889796dc16f884594c9398348f57147b"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/johnbillion/args/zipball/823d6e64d538ac67ef0c3c1d332e4e548d625561",
-                "reference": "823d6e64d538ac67ef0c3c1d332e4e548d625561",
+                "url": "https://api.github.com/repos/johnbillion/args/zipball/e75cff09889796dc16f884594c9398348f57147b",
+                "reference": "e75cff09889796dc16f884594c9398348f57147b",
                 "shasum": ""
             },
             "require": {
@@ -1415,13 +1414,13 @@
                 "humanmade/coding-standards": "1.2.1",
                 "johnbillion/falsey-assertequals-detector": "^3",
                 "phpdocumentor/reflection": "~4.0 || ~5.0",
-                "phpstan/phpstan": "1.12.12",
-                "phpstan/phpstan-phpunit": "1.4.1",
-                "phpstan/phpstan-strict-rules": "1.6.1",
+                "phpstan/phpstan": "2.1.37",
+                "phpstan/phpstan-phpunit": "2.0.12",
+                "phpstan/phpstan-strict-rules": "2.0.8",
                 "phpunit/phpunit": "^9.0",
                 "roots/wordpress-core-installer": "1.100.0",
-                "roots/wordpress-full": "6.9",
-                "szepeviktor/phpstan-wordpress": "1.3.5"
+                "roots/wordpress-full": "~7.1.0",
+                "szepeviktor/phpstan-wordpress": "2.0.3"
             },
             "type": "library",
             "extra": {
@@ -1532,6 +1531,16 @@
                         "function": "\\wp_generate_tag_cloud()"
                     },
                     {
+                        "file": "vendor/wordpress/wordpress/wp-includes/abilities-api.php",
+                        "param": "args",
+                        "function": "\\wp_get_abilities()"
+                    },
+                    {
+                        "file": "vendor/wordpress/wordpress/wp-includes/icons.php",
+                        "param": "args",
+                        "function": "\\wp_get_icon()"
+                    },
+                    {
                         "file": "vendor/wordpress/wordpress/wp-includes/nav-menu.php",
                         "param": "args",
                         "function": "\\wp_get_nav_menus()"
@@ -1540,6 +1549,16 @@
                         "file": "vendor/wordpress/wordpress/wp-includes/taxonomy.php",
                         "param": "args",
                         "function": "\\wp_get_object_terms()"
+                    },
+                    {
+                        "file": "vendor/wordpress/wordpress/wp-includes/general-template.php",
+                        "param": "args",
+                        "function": "\\wp_get_toggletip()"
+                    },
+                    {
+                        "file": "vendor/wordpress/wordpress/wp-includes/general-template.php",
+                        "param": "args",
+                        "function": "\\wp_get_tooltip()"
                     },
                     {
                         "file": "vendor/wordpress/wordpress/wp-includes/post.php",
@@ -1570,6 +1589,16 @@
                         "file": "vendor/wordpress/wordpress/wp-includes/abilities-api.php",
                         "param": "args",
                         "function": "\\wp_register_ability_category()"
+                    },
+                    {
+                        "file": "vendor/wordpress/wordpress/wp-includes/icons.php",
+                        "param": "args",
+                        "function": "\\wp_register_icon()"
+                    },
+                    {
+                        "file": "vendor/wordpress/wordpress/wp-includes/icons.php",
+                        "param": "args",
+                        "function": "\\wp_register_icon_collection()"
                     },
                     {
                         "file": "vendor/wordpress/wordpress/wp-includes/http.php",
@@ -1677,6 +1706,16 @@
                         "method": "\\WP_Http::request()"
                     },
                     {
+                        "file": "vendor/wordpress/wordpress/wp-includes/class-wp-icon-collections-registry.php",
+                        "param": "collection_properties",
+                        "method": "\\WP_Icon_Collections_Registry::register()"
+                    },
+                    {
+                        "file": "vendor/wordpress/wordpress/wp-includes/class-wp-icons-registry.php",
+                        "param": "icon_properties",
+                        "method": "\\WP_Icons_Registry::register()"
+                    },
+                    {
                         "file": "vendor/wordpress/wordpress/wp-includes/class-wp-query.php",
                         "param": "query",
                         "method": "\\WP_Query::parse_query()"
@@ -1712,7 +1751,7 @@
             "description": "I don't want to get into an argument about this.",
             "support": {
                 "issues": "https://github.com/johnbillion/args/issues",
-                "source": "https://github.com/johnbillion/args/tree/2.4.0"
+                "source": "https://github.com/johnbillion/args/tree/2.6.0"
             },
             "funding": [
                 {
@@ -1720,7 +1759,7 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-01-27T19:49:56+00:00"
+            "time": "2026-08-24T01:01:56+00:00"
         },
         {
             "name": "johnbillion/extended-cpts",
@@ -1788,16 +1827,16 @@
         },
         {
             "name": "pfefferle/wordpress-activitypub",
-            "version": "9.3.1",
+            "version": "9.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/Automattic/wordpress-activitypub.git",
-                "reference": "6ed61e156d8e3a535a6bdc5d80bbfe7bb2938f31"
+                "reference": "79ca23de6f60b8a1841fe43429be8ca3d7aa2c21"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/Automattic/wordpress-activitypub/zipball/6ed61e156d8e3a535a6bdc5d80bbfe7bb2938f31",
-                "reference": "6ed61e156d8e3a535a6bdc5d80bbfe7bb2938f31",
+                "url": "https://api.github.com/repos/Automattic/wordpress-activitypub/zipball/79ca23de6f60b8a1841fe43429be8ca3d7aa2c21",
+                "reference": "79ca23de6f60b8a1841fe43429be8ca3d7aa2c21",
                 "shasum": ""
             },
             "require": {
@@ -1805,15 +1844,17 @@
                 "php": ">=7.4"
             },
             "require-dev": {
-                "automattic/jetpack-changelogger": "7.0.0",
+                "automattic/jetpack-changelogger": "7.0.6",
                 "dealerdirect/phpcodesniffer-composer-installer": "^1.0.0",
                 "dms/phpunit-arraysubset-asserts": "^0.5.0",
                 "phpcompatibility/php-compatibility": "*",
                 "phpcompatibility/phpcompatibility-wp": "*",
                 "phpcsstandards/phpcsextra": "^1.1.0",
+                "phpstan/phpstan": "^2.1",
                 "phpunit/phpunit": "^9.6.33",
                 "sirbrillig/phpcs-variable-analysis": "^3.0",
                 "squizlabs/php_codesniffer": "3.*",
+                "szepeviktor/phpstan-wordpress": "^2.0",
                 "wp-coding-standards/wpcs": "dev-develop",
                 "yoast/phpunit-polyfills": "^4.0"
             },
@@ -1838,27 +1879,211 @@
             "description": "The ActivityPub protocol is a decentralized social networking protocol based upon the ActivityStreams 2.0 data format.",
             "support": {
                 "issues": "https://github.com/Automattic/wordpress-activitypub/issues",
-                "source": "https://github.com/Automattic/wordpress-activitypub/tree/9.3.1"
+                "source": "https://github.com/Automattic/wordpress-activitypub/tree/9.5.0"
             },
-            "time": "2026-09-02T13:36:43+00:00"
+            "time": "2026-11-30T14:06:18+00:00"
         },
         {
-            "name": "stuttter/wp-user-signups",
-            "version": "5.0.2",
+            "name": "roots/wordpress",
+            "version": "7.1.4",
             "source": {
                 "type": "git",
-                "url": "https://github.com/stuttter/wp-user-signups.git",
-                "reference": "4ab0f705428c7997bdcd61eee9d34b7a5aeaee54"
+                "url": "https://github.com/roots/wordpress.git",
+                "reference": "eb3d108f216618a858dcaed691e00e68f0ccff9f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/stuttter/wp-user-signups/zipball/4ab0f705428c7997bdcd61eee9d34b7a5aeaee54",
-                "reference": "4ab0f705428c7997bdcd61eee9d34b7a5aeaee54",
+                "url": "https://api.github.com/repos/roots/wordpress/zipball/eb3d108f216618a858dcaed691e00e68f0ccff9f",
+                "reference": "eb3d108f216618a858dcaed691e00e68f0ccff9f",
                 "shasum": ""
             },
             "require": {
-                "composer/installers": "^1.0",
-                "php": ">=5.2"
+                "roots/wordpress-core-installer": "^4.0",
+                "roots/wordpress-no-content": "self.version"
+            },
+            "type": "metapackage",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT",
+                "GPL-2.0-or-later"
+            ],
+            "description": "WordPress is open source software you can use to create a beautiful website, blog, or app.",
+            "homepage": "https://wordpress.org/",
+            "keywords": [
+                "blog",
+                "cms",
+                "wordpress"
+            ],
+            "support": {
+                "issues": "https://github.com/roots/wordpress/issues",
+                "source": "https://github.com/roots/wordpress/tree/7.1.4"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/roots",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-03-22T13:26:54+00:00"
+        },
+        {
+            "name": "roots/wordpress-core-installer",
+            "version": "v4.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/roots/wordpress-core-installer.git",
+                "reference": "85d3589252eb93eee836facf33b54ce30c565bea"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/roots/wordpress-core-installer/zipball/85d3589252eb93eee836facf33b54ce30c565bea",
+                "reference": "85d3589252eb93eee836facf33b54ce30c565bea",
+                "shasum": ""
+            },
+            "require": {
+                "composer-plugin-api": "^2.0",
+                "php": ">=7.2.24"
+            },
+            "conflict": {
+                "composer/installers": "<1.0.6"
+            },
+            "replace": {
+                "johnpbloch/wordpress-core-installer": "*"
+            },
+            "require-dev": {
+                "composer/composer": "^2.0",
+                "phpunit/phpunit": "^8.5"
+            },
+            "type": "composer-plugin",
+            "extra": {
+                "class": "Roots\\Composer\\WordPressCorePlugin"
+            },
+            "autoload": {
+                "psr-4": {
+                    "Roots\\Composer\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "John P. Bloch",
+                    "email": "me@johnpbloch.com"
+                },
+                {
+                    "name": "Roots",
+                    "email": "team@roots.io"
+                }
+            ],
+            "description": "A Composer custom installer to handle installing WordPress as a dependency",
+            "keywords": [
+                "wordpress"
+            ],
+            "support": {
+                "issues": "https://github.com/roots/wordpress-core-installer/issues",
+                "source": "https://github.com/roots/wordpress-core-installer/tree/v4.0.0"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/roots",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-03-22T03:17:23+00:00"
+        },
+        {
+            "name": "roots/wordpress-no-content",
+            "version": "7.1.4",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/WordPress/WordPress.git",
+                "reference": "7.1.4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://downloads.w.org/release/wordpress-7.1.4-no-content.zip",
+                "reference": "7.1.4",
+                "shasum": "1dd4bfa7b13dec725c0062a3fb62ba0536cb8699"
+            },
+            "require": {
+                "php": ">= 7.4"
+            },
+            "provide": {
+                "wordpress/core-implementation": "7.1.4"
+            },
+            "suggest": {
+                "ext-curl": "Performs remote request operations.",
+                "ext-dom": "Used to validate Text Widget content and to automatically configuring IIS7+.",
+                "ext-exif": "Works with metadata stored in images.",
+                "ext-fileinfo": "Used to detect mimetype of file uploads.",
+                "ext-hash": "Used for hashing, including passwords and update packages.",
+                "ext-imagick": "Provides better image quality for media uploads.",
+                "ext-json": "Used for communications with other servers.",
+                "ext-libsodium": "Validates Signatures and provides securely random bytes.",
+                "ext-mbstring": "Used to properly handle UTF8 text.",
+                "ext-mysqli": "Connects to MySQL for database interactions.",
+                "ext-openssl": "Permits SSL-based connections to other hosts.",
+                "ext-pcre": "Increases performance of pattern matching in code searches.",
+                "ext-xml": "Used for XML parsing, such as from a third-party site.",
+                "ext-zip": "Used for decompressing Plugins, Themes, and WordPress update packages."
+            },
+            "type": "wordpress-core",
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "WordPress Community",
+                    "homepage": "https://wordpress.org/about/"
+                }
+            ],
+            "description": "WordPress is open source software you can use to create a beautiful website, blog, or app.",
+            "homepage": "https://wordpress.org/",
+            "keywords": [
+                "blog",
+                "cms",
+                "wordpress"
+            ],
+            "support": {
+                "docs": "https://developer.wordpress.org/",
+                "forum": "https://wordpress.org/support/",
+                "irc": "irc://irc.freenode.net/wordpress",
+                "issues": "https://core.trac.wordpress.org/",
+                "rss": "https://wordpress.org/news/feed/",
+                "source": "https://core.trac.wordpress.org/browser",
+                "wiki": "https://codex.wordpress.org/"
+            },
+            "funding": [
+                {
+                    "url": "https://wordpressfoundation.org/donate/",
+                    "type": "other"
+                }
+            ],
+            "time": "2026-10-28T17:15:58+00:00"
+        },
+        {
+            "name": "stuttter/wp-user-signups",
+            "version": "5.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/stuttter/wp-user-signups.git",
+                "reference": "013766196f2aea50c4336cd666cd5776874635bb"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/stuttter/wp-user-signups/zipball/013766196f2aea50c4336cd666cd5776874635bb",
+                "reference": "013766196f2aea50c4336cd666cd5776874635bb",
+                "shasum": ""
+            },
+            "require": {
+                "composer/installers": "^1.12 || ^2.0",
+                "php": ">=7.4"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^9.6"
             },
             "type": "wordpress-plugin",
             "notification-url": "https://packagist.org/downloads/",
@@ -1875,43 +2100,43 @@
             "homepage": "https://github.com/stuttter/wp-user-signups",
             "support": {
                 "issues": "https://github.com/stuttter/wp-user-signups/issues",
-                "source": "https://github.com/stuttter/wp-user-signups/tree/5.0.2"
+                "source": "https://github.com/stuttter/wp-user-signups/tree/5.1.1"
             },
-            "time": "2021-05-29T20:49:58+00:00"
+            "time": "2026-09-16T07:27:33+00:00"
         },
         {
             "name": "wordpress/mcp-adapter",
-            "version": "v0.6.1",
+            "version": "v0.7.2",
             "source": {
                 "type": "git",
-                "url": "https://github.com/WordPress/mcp-adapter",
-                "reference": "23cb53e0b82f39238eec1c38cb055e28aa30fa7c"
+                "url": "https://github.com/WordPress/mcp-adapter.git",
+                "reference": "6f10591a6415cc2d29a13f488348ce12b635a685"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WordPress/mcp-adapter/zipball/23cb53e0b82f39238eec1c38cb055e28aa30fa7c",
-                "reference": "23cb53e0b82f39238eec1c38cb055e28aa30fa7c",
+                "url": "https://api.github.com/repos/WordPress/mcp-adapter/zipball/6f10591a6415cc2d29a13f488348ce12b635a685",
+                "reference": "6f10591a6415cc2d29a13f488348ce12b635a685",
                 "shasum": ""
             },
             "require": {
-                "automattic/jetpack-autoloader": "^5.0",
+                "automattic/jetpack-autoloader": "^6.0",
                 "ext-json": "*",
                 "php": "^7.4 || ^8.0",
-                "wordpress/php-mcp-schema": "^0.1.0"
+                "wordpress/php-mcp-schema": "^0.2.0"
             },
             "require-dev": {
                 "automattic/vipwpcs": "^3.1",
-                "php-stubs/wordpress-stubs": "^6.9",
+                "php-stubs/wordpress-stubs": "7.0.1 as 6.999.999",
                 "php-stubs/wp-cli-stubs": "^2.12",
                 "phpcompatibility/phpcompatibility-wp": "^3.0.0-alpha",
                 "phpstan/extension-installer": "^1.3",
-                "phpstan/php-8-stubs": "^0.4.36",
-                "phpstan/phpstan": "^2.2.6",
+                "phpstan/php-8-stubs": "^0.4.44",
+                "phpstan/phpstan": "^2.3.5",
                 "phpstan/phpstan-deprecation-rules": "^2.0.5",
                 "phpunit/phpunit": "^9.6",
                 "slevomat/coding-standard": "^8.0",
                 "szepeviktor/phpstan-wordpress": "^2.0",
-                "wp-phpunit/wp-phpunit": "^7.0",
+                "wp-phpunit/wp-phpunit": "^7.1",
                 "yoast/phpunit-polyfills": "^4.0"
             },
             "type": "wordpress-plugin",
@@ -1949,27 +2174,28 @@
                 "issues": "https://github.com/wordpress/mcp-adapter/issues",
                 "source": "https://github.com/wordpress/mcp-adapter"
             },
-            "time": "2026-08-13T05:16:13+00:00"
+            "time": "2026-11-19T16:20:25+00:00"
         },
         {
             "name": "wordpress/php-mcp-schema",
-            "version": "v0.1.3",
+            "version": "v0.2.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/WordPress/php-mcp-schema",
-                "reference": "b2fcf97aa023ce46e9f03493c194a72d5a46bea2"
+                "reference": "f6119d9520e462afd0e42d431c9815b55c6b8d28"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/WordPress/php-mcp-schema/zipball/b2fcf97aa023ce46e9f03493c194a72d5a46bea2",
-                "reference": "b2fcf97aa023ce46e9f03493c194a72d5a46bea2",
+                "url": "https://api.github.com/repos/WordPress/php-mcp-schema/zipball/f6119d9520e462afd0e42d431c9815b55c6b8d28",
+                "reference": "f6119d9520e462afd0e42d431c9815b55c6b8d28",
                 "shasum": ""
             },
             "require": {
                 "php": ">=7.4"
             },
             "require-dev": {
-                "phpstan/phpstan": "^1.10"
+                "phpstan/phpstan": "^1.10",
+                "phpunit/phpunit": "^9.6"
             },
             "type": "library",
             "autoload": {
@@ -1987,16 +2213,15 @@
                     "homepage": "https://wordpress.org"
                 }
             ],
-            "description": "PHP DTOs for the Model Context Protocol (MCP) specification",
+            "description": "Exact-revision PHP schema runtime for the Model Context Protocol (MCP)",
             "homepage": "https://github.com/WordPress/php-mcp-schema",
             "keywords": [
-                "dto",
                 "mcp",
                 "model-context-protocol",
                 "php",
                 "schema"
             ],
-            "time": "2026-08-10T09:12:14+00:00"
+            "time": "2026-09-11T10:17:52+00:00"
         },
         {
             "name": "wp-plugin/akismet",
@@ -2027,19 +2252,19 @@
                 "issues": "https://wordpress.org/support/plugin/akismet",
                 "source": "https://plugins.svn.wordpress.org/akismet"
             },
-            "time": "2026-08-21T02:56:34+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-plugin/altis-accelerate",
-            "version": "4.3.3",
+            "version": "4.4.1",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/altis-accelerate/",
-                "reference": "tags/4.3.3"
+                "reference": "tags/4.4.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/altis-accelerate.4.3.3.zip"
+                "url": "https://downloads.wordpress.org/plugin/altis-accelerate.4.4.1.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -2057,19 +2282,19 @@
                 "issues": "https://wordpress.org/support/plugin/altis-accelerate",
                 "source": "https://plugins.svn.wordpress.org/altis-accelerate"
             },
-            "time": "2026-07-28T23:01:11+00:00"
+            "time": "2026-10-06T12:34:33+00:00"
         },
         {
             "name": "wp-plugin/amazon-s3-and-cloudfront",
-            "version": "3.4.2",
+            "version": "3.4.4",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/amazon-s3-and-cloudfront/",
-                "reference": "tags/3.4.2"
+                "reference": "tags/3.4.4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/amazon-s3-and-cloudfront.3.4.2.zip"
+                "url": "https://downloads.wordpress.org/plugin/amazon-s3-and-cloudfront.3.4.4.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -2088,7 +2313,7 @@
                 "issues": "https://wordpress.org/support/plugin/amazon-s3-and-cloudfront",
                 "source": "https://plugins.svn.wordpress.org/amazon-s3-and-cloudfront"
             },
-            "time": "2026-09-07T15:41:10+00:00"
+            "time": "2026-10-28T09:50:15+00:00"
         },
         {
             "name": "wp-plugin/autoblue",
@@ -2119,7 +2344,7 @@
                 "issues": "https://wordpress.org/support/plugin/autoblue",
                 "source": "https://plugins.svn.wordpress.org/autoblue"
             },
-            "time": "2026-05-31T22:21:16+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-plugin/bv-pantheon-migration",
@@ -2150,7 +2375,7 @@
                 "issues": "https://wordpress.org/support/plugin/bv-pantheon-migration",
                 "source": "https://plugins.svn.wordpress.org/bv-pantheon-migration"
             },
-            "time": "2026-08-28T12:41:21+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-plugin/glotpress",
@@ -2181,19 +2406,19 @@
                 "issues": "https://wordpress.org/support/plugin/glotpress",
                 "source": "https://plugins.svn.wordpress.org/glotpress"
             },
-            "time": "2026-08-17T09:31:05+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-plugin/gutenberg",
-            "version": "23.9.1",
+            "version": "24.5.0",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/gutenberg/",
-                "reference": "tags/23.9.1"
+                "reference": "tags/24.5.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/gutenberg.23.9.1.zip"
+                "url": "https://downloads.wordpress.org/plugin/gutenberg.24.5.0.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -2212,19 +2437,19 @@
                 "issues": "https://wordpress.org/support/plugin/gutenberg",
                 "source": "https://plugins.svn.wordpress.org/gutenberg"
             },
-            "time": "2026-09-07T11:31:25+00:00"
+            "time": "2026-11-25T22:46:48+00:00"
         },
         {
             "name": "wp-plugin/hello-ziggy",
-            "version": "2.1.1",
+            "version": "2.1.3",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/hello-ziggy/",
-                "reference": "tags/2.1.1"
+                "reference": "tags/2.1.3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/hello-ziggy.2.1.1.zip"
+                "url": "https://downloads.wordpress.org/plugin/hello-ziggy.2.1.3.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -2237,24 +2462,25 @@
                 }
             ],
             "description": "Instead of \"Hello Dolly\", this plugin will display a random lyric from David Bowie's \"Ziggy Stardust\".",
+            "homepage": "https://github.com/jazzsequence/hello-ziggy",
             "support": {
                 "changelog": "https://wordpress.org/plugins/hello-ziggy/#developers",
                 "issues": "https://wordpress.org/support/plugin/hello-ziggy",
                 "source": "https://plugins.svn.wordpress.org/hello-ziggy"
             },
-            "time": "2026-03-23T19:23:21+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-plugin/litespeed-cache",
-            "version": "7.9.1",
+            "version": "7.9.4",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/litespeed-cache/",
-                "reference": "tags/7.9.1"
+                "reference": "tags/7.9.4"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/litespeed-cache.7.9.1.zip"
+                "url": "https://downloads.wordpress.org/plugin/litespeed-cache.7.9.4.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -2273,19 +2499,19 @@
                 "issues": "https://wordpress.org/support/plugin/litespeed-cache",
                 "source": "https://plugins.svn.wordpress.org/litespeed-cache"
             },
-            "time": "2026-09-01T21:21:06+00:00"
+            "time": "2026-11-24T17:21:17+00:00"
         },
         {
             "name": "wp-plugin/ninja-forms",
-            "version": "3.15.3",
+            "version": "3.16.2",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/ninja-forms/",
-                "reference": "tags/3.15.3"
+                "reference": "tags/3.16.2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/ninja-forms.3.15.3.zip"
+                "url": "https://downloads.wordpress.org/plugin/ninja-forms.3.16.2.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -2297,26 +2523,26 @@
                     "name": "Kevin Stover"
                 }
             ],
-            "description": "The 100% beginner friendly WordPress form builder. Drag & drop form fields to build beautiful, professional contact forms in minutes.",
-            "homepage": "http://ninjaforms.com/?utm_source=WordPress&utm_medium=readme",
+            "description": "Free WordPress form builder with calculations, signatures, star ratings, unlimited submissions stored on your site, and an AI form builder.",
+            "homepage": "https://ninjaforms.com/?utm_source=WordPress.org&utm_medium=Plugin+header",
             "support": {
                 "changelog": "https://wordpress.org/plugins/ninja-forms/#developers",
                 "issues": "https://wordpress.org/support/plugin/ninja-forms",
                 "source": "https://plugins.svn.wordpress.org/ninja-forms"
             },
-            "time": "2026-09-07T16:06:20+00:00"
+            "time": "2026-11-23T13:21:35+00:00"
         },
         {
             "name": "wp-plugin/organize-series",
-            "version": "3.1.3",
+            "version": "3.2.0",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/organize-series/",
-                "reference": "tags/3.1.3"
+                "reference": "tags/3.2.0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/organize-series.3.1.3.zip"
+                "url": "https://downloads.wordpress.org/plugin/organize-series.3.2.0.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -2335,19 +2561,19 @@
                 "issues": "https://wordpress.org/support/plugin/organize-series",
                 "source": "https://plugins.svn.wordpress.org/organize-series"
             },
-            "time": "2026-09-08T15:11:53+00:00"
+            "time": "2026-11-12T17:15:06+00:00"
         },
         {
             "name": "wp-plugin/pantheon-content-publisher",
-            "version": "1.3.6",
+            "version": "1.4.3",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/pantheon-content-publisher/",
-                "reference": "tags/1.3.6"
+                "reference": "tags/1.4.3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/pantheon-content-publisher.1.3.6.zip"
+                "url": "https://downloads.wordpress.org/plugin/pantheon-content-publisher.1.4.3.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -2366,19 +2592,19 @@
                 "issues": "https://wordpress.org/support/plugin/pantheon-content-publisher",
                 "source": "https://plugins.svn.wordpress.org/pantheon-content-publisher"
             },
-            "time": "2026-08-14T15:16:53+00:00"
+            "time": "2026-11-04T18:59:14+00:00"
         },
         {
             "name": "wp-plugin/patchstack",
-            "version": "2.3.7",
+            "version": "2.3.8",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/patchstack/",
-                "reference": "tags/2.3.7"
+                "reference": "tags/2.3.8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/patchstack.2.3.7.zip"
+                "url": "https://downloads.wordpress.org/plugin/patchstack.2.3.8.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -2397,7 +2623,7 @@
                 "issues": "https://wordpress.org/support/plugin/patchstack",
                 "source": "https://plugins.svn.wordpress.org/patchstack"
             },
-            "time": "2026-07-28T07:56:08+00:00"
+            "time": "2026-11-17T07:13:42+00:00"
         },
         {
             "name": "wp-plugin/plugins-garbage-collector",
@@ -2428,19 +2654,19 @@
                 "issues": "https://wordpress.org/support/plugin/plugins-garbage-collector",
                 "source": "https://plugins.svn.wordpress.org/plugins-garbage-collector"
             },
-            "time": "2026-08-12T10:21:01+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-plugin/progress-bar",
-            "version": "2.2.4",
+            "version": "2.2.5",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/progress-bar/",
-                "reference": "tags/2.2.4"
+                "reference": "tags/2.2.5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/progress-bar.2.2.4.zip"
+                "url": "https://downloads.wordpress.org/plugin/progress-bar.2.2.5.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -2459,19 +2685,19 @@
                 "issues": "https://wordpress.org/support/plugin/progress-bar",
                 "source": "https://plugins.svn.wordpress.org/progress-bar"
             },
-            "time": "2026-03-23T19:23:21+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-plugin/query-monitor",
-            "version": "4.0.7",
+            "version": "4.1.2",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/query-monitor/",
-                "reference": "tags/4.0.7"
+                "reference": "tags/4.1.2"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/query-monitor.4.0.7.zip"
+                "url": "https://downloads.wordpress.org/plugin/query-monitor.4.1.2.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -2490,7 +2716,7 @@
                 "issues": "https://wordpress.org/support/plugin/query-monitor",
                 "source": "https://plugins.svn.wordpress.org/query-monitor"
             },
-            "time": "2026-06-20T20:20:53+00:00"
+            "time": "2026-11-26T18:07:48+00:00"
         },
         {
             "name": "wp-plugin/regenerate-thumbnails",
@@ -2521,7 +2747,7 @@
                 "issues": "https://wordpress.org/support/plugin/regenerate-thumbnails",
                 "source": "https://plugins.svn.wordpress.org/regenerate-thumbnails"
             },
-            "time": "2026-03-23T19:23:21+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-plugin/storyftw",
@@ -2579,7 +2805,7 @@
                 "issues": "https://wordpress.org/support/plugin/support-webp",
                 "source": "https://plugins.svn.wordpress.org/support-webp"
             },
-            "time": "2026-03-23T19:23:21+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-plugin/term-management-tools",
@@ -2610,50 +2836,19 @@
                 "issues": "https://wordpress.org/support/plugin/term-management-tools",
                 "source": "https://plugins.svn.wordpress.org/term-management-tools"
             },
-            "time": "2026-03-23T19:23:21+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-plugin/wp-crontrol",
-            "version": "1.21.2",
+            "version": "2.0.1",
             "source": {
                 "type": "svn",
                 "url": "https://plugins.svn.wordpress.org/wp-crontrol/",
-                "reference": "tags/1.21.2"
+                "reference": "tags/2.0.1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/wp-crontrol.1.21.2.zip"
-            },
-            "require": {
-                "composer/installers": "~1.0|~2.0"
-            },
-            "type": "wordpress-plugin",
-            "notification-url": "https://wp-packages.org/downloads",
-            "authors": [
-                {
-                    "name": "John Blackbourn"
-                }
-            ],
-            "description": "Take control of the cron events on your WordPress website or WooCommerce store with WP Crontrol.",
-            "homepage": "https://wp-crontrol.com",
-            "support": {
-                "changelog": "https://wordpress.org/plugins/wp-crontrol/#developers",
-                "issues": "https://wordpress.org/support/plugin/wp-crontrol",
-                "source": "https://plugins.svn.wordpress.org/wp-crontrol"
-            },
-            "time": "2026-08-29T23:15:55+00:00"
-        },
-        {
-            "name": "wp-plugin/wp-mail-smtp",
-            "version": "4.9.0",
-            "source": {
-                "type": "svn",
-                "url": "https://plugins.svn.wordpress.org/wp-mail-smtp/",
-                "reference": "tags/4.9.0"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/wp-mail-smtp.4.9.0.zip"
+                "url": "https://downloads.wordpress.org/plugin/wp-crontrol.2.0.1.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -2665,14 +2860,45 @@
                     "name": "Syed Balkhi"
                 }
             ],
-            "description": "Make email delivery easy for WordPress. Connect with SMTP, Gmail, Outlook, SendGrid, Mailgun, SES, Zoho, + more. Rated #1 WordPress SMTP Email plugin.",
+            "description": "Take control of the cron events on your WordPress website or WooCommerce store with WP Crontrol.",
+            "homepage": "https://wp-crontrol.com",
+            "support": {
+                "changelog": "https://wordpress.org/plugins/wp-crontrol/#developers",
+                "issues": "https://wordpress.org/support/plugin/wp-crontrol",
+                "source": "https://plugins.svn.wordpress.org/wp-crontrol"
+            },
+            "time": "2026-11-30T15:53:16+00:00"
+        },
+        {
+            "name": "wp-plugin/wp-mail-smtp",
+            "version": "4.10.5",
+            "source": {
+                "type": "svn",
+                "url": "https://plugins.svn.wordpress.org/wp-mail-smtp/",
+                "reference": "tags/4.10.5"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://downloads.wordpress.org/plugin/wp-mail-smtp.4.10.5.zip"
+            },
+            "require": {
+                "composer/installers": "~1.0|~2.0"
+            },
+            "type": "wordpress-plugin",
+            "notification-url": "https://wp-packages.org/downloads",
+            "authors": [
+                {
+                    "name": "Syed Balkhi"
+                }
+            ],
+            "description": "Make email delivery easy for WordPress. Connect with SMTP, Gmail, Brevo, SendGrid, Amazon SES + more, with powerful WordPress SMTP Email plugin.",
             "homepage": "https://wpmailsmtp.com/",
             "support": {
                 "changelog": "https://wordpress.org/plugins/wp-mail-smtp/#developers",
                 "issues": "https://wordpress.org/support/plugin/wp-mail-smtp",
                 "source": "https://plugins.svn.wordpress.org/wp-mail-smtp"
             },
-            "time": "2026-06-25T08:56:20+00:00"
+            "time": "2026-11-24T15:46:50+00:00"
         },
         {
             "name": "wp-theme/museum-core",
@@ -2698,7 +2924,7 @@
                 "issues": "https://wordpress.org/support/theme/museum-core",
                 "source": "https://themes.svn.wordpress.org/museum-core"
             },
-            "time": "2026-03-23T19:23:21+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-theme/ryu",
@@ -2724,7 +2950,7 @@
                 "issues": "https://wordpress.org/support/theme/ryu",
                 "source": "https://themes.svn.wordpress.org/ryu"
             },
-            "time": "2026-09-02T15:16:25+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-theme/twentynineteen",
@@ -2750,7 +2976,7 @@
                 "issues": "https://wordpress.org/support/theme/twentynineteen",
                 "source": "https://themes.svn.wordpress.org/twentynineteen"
             },
-            "time": "2026-08-19T16:41:43+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-theme/twentyseventeen",
@@ -2776,19 +3002,19 @@
                 "issues": "https://wordpress.org/support/theme/twentyseventeen",
                 "source": "https://themes.svn.wordpress.org/twentyseventeen"
             },
-            "time": "2026-08-19T16:41:43+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-theme/twentytwenty",
-            "version": "3.2",
+            "version": "3.3",
             "source": {
                 "type": "svn",
                 "url": "https://themes.svn.wordpress.org/twentytwenty/",
-                "reference": "3.2"
+                "reference": "3.3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://downloads.wordpress.org/theme/twentytwenty.3.2.zip"
+                "url": "https://downloads.wordpress.org/theme/twentytwenty.3.3.zip"
             },
             "require": {
                 "composer/installers": "~1.0|~2.0"
@@ -2802,7 +3028,7 @@
                 "issues": "https://wordpress.org/support/theme/twentytwenty",
                 "source": "https://themes.svn.wordpress.org/twentytwenty"
             },
-            "time": "2026-08-19T16:41:43+00:00"
+            "time": "2026-10-28T22:17:20+00:00"
         },
         {
             "name": "wp-theme/twentytwentyfive",
@@ -2828,7 +3054,7 @@
                 "issues": "https://wordpress.org/support/theme/twentytwentyfive",
                 "source": "https://themes.svn.wordpress.org/twentytwentyfive"
             },
-            "time": "2026-05-20T21:56:34+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-theme/twentytwentyone",
@@ -2854,7 +3080,7 @@
                 "issues": "https://wordpress.org/support/theme/twentytwentyone",
                 "source": "https://themes.svn.wordpress.org/twentytwentyone"
             },
-            "time": "2026-08-19T16:46:58+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-theme/twentytwentythree",
@@ -2880,7 +3106,7 @@
                 "issues": "https://wordpress.org/support/theme/twentytwentythree",
                 "source": "https://themes.svn.wordpress.org/twentytwentythree"
             },
-            "time": "2026-08-19T16:46:58+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wp-theme/twentytwentytwo",
@@ -2906,7 +3132,7 @@
                 "issues": "https://wordpress.org/support/theme/twentytwentytwo",
                 "source": "https://themes.svn.wordpress.org/twentytwentytwo"
             },
-            "time": "2026-08-19T16:46:58+00:00"
+            "time": "2026-09-29T13:03:58+00:00"
         },
         {
             "name": "wpackagist-plugin/wp-syntax",
@@ -3256,16 +3482,16 @@
         },
         {
             "name": "johnbillion/query-monitor",
-            "version": "4.0.7",
+            "version": "4.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/johnbillion/query-monitor.git",
-                "reference": "50c3cad9f710b3edcb00f266687d351d9f2c3ac6"
+                "reference": "4df9b142ad820979ca355da917eabe987c015498"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/johnbillion/query-monitor/zipball/50c3cad9f710b3edcb00f266687d351d9f2c3ac6",
-                "reference": "50c3cad9f710b3edcb00f266687d351d9f2c3ac6",
+                "url": "https://api.github.com/repos/johnbillion/query-monitor/zipball/4df9b142ad820979ca355da917eabe987c015498",
+                "reference": "4df9b142ad820979ca355da917eabe987c015498",
                 "shasum": ""
             },
             "require": {
@@ -3275,17 +3501,16 @@
             "require-dev": {
                 "dealerdirect/phpcodesniffer-composer-installer": "0.7.2",
                 "guzzlehttp/guzzle": "^7.0",
-                "johnbillion/plugin-infrastructure": "2.9.4",
-                "johnbillion/wp-compat": "1.5.0",
-                "php-stubs/wordpress-stubs": "7.0.0 as 6.9.4",
-                "php-stubs/wp-cli-stubs": "2.12.0",
-                "phpcompatibility/phpcompatibility-wp": "2.1.5",
+                "johnbillion/plugin-infrastructure": "3.0.0",
+                "johnbillion/wp-compat": "3.0.1",
+                "php-stubs/wordpress-stubs": "7.1.0",
+                "phpcompatibility/phpcompatibility-wp": "2.1.8",
                 "phpstan/phpstan": "2.1.46",
                 "phpstan/phpstan-deprecation-rules": "2.0.4",
                 "phpstan/phpstan-phpunit": "2.0.16",
-                "squizlabs/php_codesniffer": "3.11.1",
-                "szepeviktor/phpstan-wordpress": "2.0.3",
-                "wp-coding-standards/wpcs": "2.3.0"
+                "squizlabs/php_codesniffer": "3.13.6",
+                "szepeviktor/phpstan-wordpress": "2.0.4",
+                "wp-coding-standards/wpcs": "3.4.1"
             },
             "type": "wordpress-plugin",
             "extra": {
@@ -3322,24 +3547,23 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-06-20T20:10:50+00:00"
+            "time": "2026-11-26T17:45:28+00:00"
         },
         {
             "name": "johnbillion/wp-crontrol",
-            "version": "1.21.2",
+            "version": "1.22.0",
             "source": {
                 "type": "git",
-                "url": "https://github.com/johnbillion/wp-crontrol.git",
-                "reference": "7c684c29abe6a83601aed75856a5e7127965170c"
+                "url": "https://github.com/awesomemotive/wp-crontrol.git",
+                "reference": "9b105e69b589319358cab3a0e4c67dc9980c6785"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/johnbillion/wp-crontrol/zipball/7c684c29abe6a83601aed75856a5e7127965170c",
-                "reference": "7c684c29abe6a83601aed75856a5e7127965170c",
+                "url": "https://api.github.com/repos/awesomemotive/wp-crontrol/zipball/9b105e69b589319358cab3a0e4c67dc9980c6785",
+                "reference": "9b105e69b589319358cab3a0e4c67dc9980c6785",
                 "shasum": ""
             },
             "require": {
-                "composer/installers": "^1.0 || ^2.0",
                 "php": ">=7.4"
             },
             "require-dev": {
@@ -3378,34 +3602,29 @@
             "homepage": "https://wp-crontrol.com",
             "support": {
                 "forum": "https://wordpress.org/support/plugin/wp-crontrol",
-                "issues": "https://github.com/johnbillion/wp-crontrol/issues",
+                "issues": "https://github.com/awesomemotive/wp-crontrol/issues",
                 "security": "https://wp-crontrol.com/security/",
-                "source": "https://github.com/johnbillion/wp-crontrol"
+                "source": "https://github.com/awesomemotive/wp-crontrol"
             },
-            "funding": [
-                {
-                    "url": "https://github.com/sponsors/johnbillion",
-                    "type": "github"
-                }
-            ],
-            "time": "2026-08-29T23:09:17+00:00"
+            "abandoned": true,
+            "time": "2026-10-08T14:13:23+00:00"
         },
         {
             "name": "myclabs/deep-copy",
-            "version": "1.13.4",
+            "version": "1.14.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/myclabs/DeepCopy.git",
-                "reference": "07d290f0c47959fd5eed98c95ee5602db07e0b6a"
+                "reference": "8680aa248f8e07bc8fb43f56f0f5fc77a0c96aae"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/myclabs/DeepCopy/zipball/07d290f0c47959fd5eed98c95ee5602db07e0b6a",
-                "reference": "07d290f0c47959fd5eed98c95ee5602db07e0b6a",
+                "url": "https://api.github.com/repos/myclabs/DeepCopy/zipball/8680aa248f8e07bc8fb43f56f0f5fc77a0c96aae",
+                "reference": "8680aa248f8e07bc8fb43f56f0f5fc77a0c96aae",
                 "shasum": ""
             },
             "require": {
-                "php": "^7.1 || ^8.0"
+                "php": "^8.0"
             },
             "conflict": {
                 "doctrine/collections": "<1.6.8",
@@ -3440,32 +3659,31 @@
             ],
             "support": {
                 "issues": "https://github.com/myclabs/DeepCopy/issues",
-                "source": "https://github.com/myclabs/DeepCopy/tree/1.13.4"
+                "source": "https://github.com/myclabs/DeepCopy/tree/1.14.0"
             },
             "funding": [
                 {
-                    "url": "https://tidelift.com/funding/github/packagist/myclabs/deep-copy",
-                    "type": "tidelift"
+                    "url": "https://github.com/mnapoli",
+                    "type": "github"
                 }
             ],
-            "time": "2025-08-01T08:46:24+00:00"
+            "time": "2026-08-11T10:17:44+00:00"
         },
         {
             "name": "nikic/php-parser",
-            "version": "v5.7.0",
+            "version": "v5.10.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/nikic/PHP-Parser.git",
-                "reference": "dca41cd15c2ac9d055ad70dbfd011130757d1f82"
+                "reference": "95d3450d7b8421795182fb4e310aa3c949423fa7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/dca41cd15c2ac9d055ad70dbfd011130757d1f82",
-                "reference": "dca41cd15c2ac9d055ad70dbfd011130757d1f82",
+                "url": "https://api.github.com/repos/nikic/PHP-Parser/zipball/95d3450d7b8421795182fb4e310aa3c949423fa7",
+                "reference": "95d3450d7b8421795182fb4e310aa3c949423fa7",
                 "shasum": ""
             },
             "require": {
-                "ext-ctype": "*",
                 "ext-json": "*",
                 "ext-tokenizer": "*",
                 "php": ">=7.4"
@@ -3504,9 +3722,9 @@
             ],
             "support": {
                 "issues": "https://github.com/nikic/PHP-Parser/issues",
-                "source": "https://github.com/nikic/PHP-Parser/tree/v5.7.0"
+                "source": "https://github.com/nikic/PHP-Parser/tree/v5.10.0"
             },
-            "time": "2025-12-06T11:56:16+00:00"
+            "time": "2026-11-28T17:47:43+00:00"
         },
         {
             "name": "pantheon-systems/pantheon-wp-coding-standards",
@@ -4127,16 +4345,16 @@
         },
         {
             "name": "phpstan/phpdoc-parser",
-            "version": "2.3.3",
+            "version": "2.6.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/phpstan/phpdoc-parser.git",
-                "reference": "fb19eedd2bb67ff8cf7a5502ad329e701d6398a3"
+                "reference": "516c0ce982f41343e4bb18dd6aa503a2d1fa72d0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/fb19eedd2bb67ff8cf7a5502ad329e701d6398a3",
-                "reference": "fb19eedd2bb67ff8cf7a5502ad329e701d6398a3",
+                "url": "https://api.github.com/repos/phpstan/phpdoc-parser/zipball/516c0ce982f41343e4bb18dd6aa503a2d1fa72d0",
+                "reference": "516c0ce982f41343e4bb18dd6aa503a2d1fa72d0",
                 "shasum": ""
             },
             "require": {
@@ -4168,9 +4386,9 @@
             "description": "PHPDoc parser with support for nullable, intersection and generic types",
             "support": {
                 "issues": "https://github.com/phpstan/phpdoc-parser/issues",
-                "source": "https://github.com/phpstan/phpdoc-parser/tree/2.3.3"
+                "source": "https://github.com/phpstan/phpdoc-parser/tree/2.6.0"
             },
-            "time": "2026-07-08T07:01:06+00:00"
+            "time": "2026-12-01T16:31:50+00:00"
         },
         {
             "name": "phpunit/php-code-coverage",
@@ -4493,25 +4711,25 @@
         },
         {
             "name": "phpunit/phpunit",
-            "version": "9.6.34",
+            "version": "9.6.39",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/phpunit.git",
-                "reference": "b36f02317466907a230d3aa1d34467041271ef4a"
+                "reference": "133394556c813b61aa3481a87bef8419d8ec95c0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/b36f02317466907a230d3aa1d34467041271ef4a",
-                "reference": "b36f02317466907a230d3aa1d34467041271ef4a",
+                "url": "https://api.github.com/repos/sebastianbergmann/phpunit/zipball/133394556c813b61aa3481a87bef8419d8ec95c0",
+                "reference": "133394556c813b61aa3481a87bef8419d8ec95c0",
                 "shasum": ""
             },
             "require": {
                 "doctrine/instantiator": "^1.5.0 || ^2",
                 "ext-dom": "*",
+                "ext-filter": "*",
                 "ext-json": "*",
                 "ext-libxml": "*",
                 "ext-mbstring": "*",
-                "ext-xml": "*",
                 "ext-xmlwriter": "*",
                 "myclabs/deep-copy": "^1.13.4",
                 "phar-io/manifest": "^2.0.4",
@@ -4527,7 +4745,7 @@
                 "sebastian/comparator": "^4.0.10",
                 "sebastian/diff": "^4.0.6",
                 "sebastian/environment": "^5.1.5",
-                "sebastian/exporter": "^4.0.8",
+                "sebastian/exporter": "^4.0.9",
                 "sebastian/global-state": "^5.0.8",
                 "sebastian/object-enumerator": "^4.0.4",
                 "sebastian/resource-operations": "^3.0.4",
@@ -4576,31 +4794,15 @@
             "support": {
                 "issues": "https://github.com/sebastianbergmann/phpunit/issues",
                 "security": "https://github.com/sebastianbergmann/phpunit/security/policy",
-                "source": "https://github.com/sebastianbergmann/phpunit/tree/9.6.34"
+                "source": "https://github.com/sebastianbergmann/phpunit/tree/9.6.39"
             },
             "funding": [
                 {
-                    "url": "https://phpunit.de/sponsors.html",
-                    "type": "custom"
-                },
-                {
-                    "url": "https://github.com/sebastianbergmann",
-                    "type": "github"
-                },
-                {
-                    "url": "https://liberapay.com/sebastianbergmann",
-                    "type": "liberapay"
-                },
-                {
-                    "url": "https://thanks.dev/u/gh/sebastianbergmann",
-                    "type": "thanks_dev"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/phpunit/phpunit",
-                    "type": "tidelift"
+                    "url": "https://phpunit.de/sponsoring.html",
+                    "type": "other"
                 }
             ],
-            "time": "2026-01-27T05:45:00+00:00"
+            "time": "2026-11-13T11:05:34+00:00"
         },
         {
             "name": "sebastian/cli-parser",
@@ -4712,7 +4914,6 @@
                     "type": "github"
                 }
             ],
-            "abandoned": true,
             "time": "2020-10-26T13:08:54+00:00"
         },
         {
@@ -4768,7 +4969,6 @@
                     "type": "github"
                 }
             ],
-            "abandoned": true,
             "time": "2020-09-28T05:30:19+00:00"
         },
         {
@@ -5045,16 +5245,16 @@
         },
         {
             "name": "sebastian/exporter",
-            "version": "4.0.8",
+            "version": "4.0.9",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/exporter.git",
-                "reference": "14c6ba52f95a36c3d27c835d65efc7123c446e8c"
+                "reference": "4352c1a3df741a7ba9e61af6fed51d1fee41cbf7"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/exporter/zipball/14c6ba52f95a36c3d27c835d65efc7123c446e8c",
-                "reference": "14c6ba52f95a36c3d27c835d65efc7123c446e8c",
+                "url": "https://api.github.com/repos/sebastianbergmann/exporter/zipball/4352c1a3df741a7ba9e61af6fed51d1fee41cbf7",
+                "reference": "4352c1a3df741a7ba9e61af6fed51d1fee41cbf7",
                 "shasum": ""
             },
             "require": {
@@ -5110,7 +5310,7 @@
             ],
             "support": {
                 "issues": "https://github.com/sebastianbergmann/exporter/issues",
-                "source": "https://github.com/sebastianbergmann/exporter/tree/4.0.8"
+                "source": "https://github.com/sebastianbergmann/exporter/tree/4.0.9"
             },
             "funding": [
                 {
@@ -5130,7 +5330,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-09-24T06:03:27+00:00"
+            "time": "2026-08-11T04:55:59+00:00"
         },
         {
             "name": "sebastian/global-state",
@@ -5379,16 +5579,16 @@
         },
         {
             "name": "sebastian/recursion-context",
-            "version": "4.0.6",
+            "version": "4.0.7",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sebastianbergmann/recursion-context.git",
-                "reference": "539c6691e0623af6dc6f9c20384c120f963465a0"
+                "reference": "c85be6922b7fd365942b986b9a50397d65407611"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sebastianbergmann/recursion-context/zipball/539c6691e0623af6dc6f9c20384c120f963465a0",
-                "reference": "539c6691e0623af6dc6f9c20384c120f963465a0",
+                "url": "https://api.github.com/repos/sebastianbergmann/recursion-context/zipball/c85be6922b7fd365942b986b9a50397d65407611",
+                "reference": "c85be6922b7fd365942b986b9a50397d65407611",
                 "shasum": ""
             },
             "require": {
@@ -5430,7 +5630,7 @@
             "homepage": "https://github.com/sebastianbergmann/recursion-context",
             "support": {
                 "issues": "https://github.com/sebastianbergmann/recursion-context/issues",
-                "source": "https://github.com/sebastianbergmann/recursion-context/tree/4.0.6"
+                "source": "https://github.com/sebastianbergmann/recursion-context/tree/4.0.7"
             },
             "funding": [
                 {
@@ -5450,7 +5650,7 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2025-08-10T06:57:39+00:00"
+            "time": "2026-08-11T05:25:24+00:00"
         },
         {
             "name": "sebastian/resource-operations",
@@ -6015,5 +6215,5 @@
     "platform-overrides": {
         "php": "8.2"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.9.0"
 }

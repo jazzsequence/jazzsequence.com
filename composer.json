@@ -119,10 +119,11 @@
 	"config": {
 		"allow-plugins": {
 			"altis/cms-installer": true,
+			"automattic/jetpack-autoloader": true,
 			"composer/installers": true,
 			"dealerdirect/phpcodesniffer-composer-installer": true,
 			"johnpbloch/wordpress-core-installer": true,
-            "automattic/jetpack-autoloader": true
+			"roots/wordpress-core-installer": true
 		},
 		"optimize-autoloader": true,
 		"sort-packages": true,
