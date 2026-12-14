@@ -22,6 +22,12 @@ jobs:
           php-version: '8.4'
           coverage: none
 
+      # The root composer.json pulls some wordpress.org plugins from SVN, and
+      # ubuntu-latest does not ship svn. The sunrise tests don't use those
+      # plugins, but `composer install` fails without it.
+      - name: Install SVN
+        run: sudo apt-get install -y subversion
+
       - name: Install root Composer dependencies
         run: composer install --no-interaction --prefer-dist
 
