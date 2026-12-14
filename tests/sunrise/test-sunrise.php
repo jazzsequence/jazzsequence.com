@@ -39,6 +39,41 @@ class Test_Sunrise extends TestCase {
 		$this->assertNull( jazzsequence_sunrise_resolve_alias( 'xapp.jazzsequence.com', self::ALIASES ) );
 	}
 
+	/**
+	 * The Host header is attacker-controlled. Anything that is not a hostname,
+	 * optionally with one trailing dot and a valid port, must not match.
+	 *
+	 * @dataProvider malformed_hosts
+	 *
+	 * @param string $host Hostname as sent by the client.
+	 */
+	public function test_malformed_hosts_never_match( string $host ): void {
+		$this->assertNull( jazzsequence_sunrise_resolve_alias( $host, self::ALIASES ) );
+	}
+
+	/**
+	 * Hosts that embed an alias without being one.
+	 *
+	 * @return array<string,array{0:string}>
+	 */
+	public function malformed_hosts(): array {
+		return [
+			'userinfo before'      => [ 'evil.example@app.jazzsequence.com' ],
+			'userinfo after'       => [ 'app.jazzsequence.com@evil.example' ],
+			'two ports'            => [ 'app.jazzsequence.com:443:80' ],
+			'empty port'           => [ 'app.jazzsequence.com:' ],
+			'port out of range'    => [ 'app.jazzsequence.com:99999999' ],
+			'two trailing dots'    => [ 'app.jazzsequence.com..' ],
+			'trailing newline'     => [ "app.jazzsequence.com\n" ],
+			'newline after port'   => [ "app.jazzsequence.com:443\n" ],
+			'header injection'     => [ "app.jazzsequence.com:443\r\nX-Evil: 1" ],
+			'null byte'            => [ "app.jazzsequence.com\0" ],
+			'leading space'        => [ ' app.jazzsequence.com' ],
+			'path'                 => [ 'app.jazzsequence.com/' ],
+			'fragment'             => [ 'app.jazzsequence.com#x' ],
+		];
+	}
+
 	public function test_empty_or_missing_host_is_left_alone(): void {
 		$this->assertNull( jazzsequence_sunrise_resolve_alias( '', self::ALIASES ), 'WP-CLI has no HTTP_HOST' );
 	}

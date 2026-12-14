@@ -6,6 +6,9 @@ on:
       - 'wp-content/sunrise.php'
       - 'tests/sunrise/**'
 
+permissions:
+  contents: read
+
 jobs:
   phpunit:
     runs-on: ubuntu-latest

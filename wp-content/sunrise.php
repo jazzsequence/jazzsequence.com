@@ -47,9 +47,14 @@ function jazzsequence_sunrise_aliases(): array {
  * @return int|null Blog ID, or null when the host is not an alias.
  */
 function jazzsequence_sunrise_resolve_alias( string $host, array $aliases ): ?int {
+	/*
+	 * The Host header is attacker-controlled, so normalise strictly: lowercase,
+	 * at most one port of 1-5 digits, at most one trailing dot. \z (not $) so a
+	 * trailing newline cannot slip past the anchor.
+	 */
 	$host = strtolower( $host );
-	$host = (string) preg_replace( '/:\d+$/', '', $host );
-	$host = rtrim( $host, '.' );
+	$host = (string) preg_replace( '/:\d{1,5}\z/', '', $host );
+	$host = (string) preg_replace( '/\.\z/', '', $host );
 
 	if ( '' === $host || ! isset( $aliases[ $host ] ) ) {
 		return null;
