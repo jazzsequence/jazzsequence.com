@@ -19,6 +19,12 @@ define( 'SITE_ID_CURRENT_SITE', 1 );
 define( 'BLOG_ID_CURRENT_SITE', 1 );
 
 /**
+ * Load wp-content/sunrise.php, which lets the main site answer on extra
+ * hostnames (app.jazzsequence.com, the headless backend host).
+ */
+define( 'SUNRISE', true );
+
+/**
  * Define Dashboard Changelog repository.
  *
  * @see https://github.com/jazzsequence/dashboard-changelog#jsdc_repository

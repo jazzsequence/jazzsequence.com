@@ -30,7 +30,6 @@ wp-content/themes/*
 # Ignore core WordPress. We'll let those auto update
 wp-admin/*
 wp-includes/*
-wp-content/sunrise.php
 wp-content/index.php
 license.txt
 wp-*.php

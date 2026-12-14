@@ -1,0 +1,28 @@
+name: PHPUnit — sunrise drop-in
+
+on:
+  pull_request:
+    paths:
+      - 'wp-content/sunrise.php'
+      - 'tests/sunrise/**'
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      - name: Install root Composer dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      # No WordPress test library and no database: sunrise.php runs before
+      # WordPress boots, and its tests deliberately avoid loading it.
+      - name: Run PHPUnit
+        run: vendor/bin/phpunit --configuration tests/sunrise/phpunit.xml --testdox
