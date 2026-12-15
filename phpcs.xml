@@ -66,6 +66,14 @@
 	<!-- Ignore Artbox -->
 	<exclude-pattern>wp-content/themes/artbox</exclude-pattern>
 
+	<!--
+		Exclude WordPress core. altis/cms requires roots/wordpress, and
+		roots/wordpress-core-installer installs it into wordpress/ at the repo
+		root. Scanning its ~1,600 files made `composer phpcs` exceed Composer's
+		300s process timeout in CI.
+	-->
+	<exclude-pattern>wordpress/*</exclude-pattern>
+
 	<!-- Exclude /vendor -->
 	<exclude-pattern>vendor/*</exclude-pattern>
 
