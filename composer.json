@@ -158,18 +158,21 @@
 		"test": [
 			"@test:contact-form",
 			"@test:rest-cache",
-			"@test:sunrise"
+			"@test:sunrise",
+			"@test:admin-rest-url"
 		],
 		"test:contact-form": "vendor/bin/phpunit --configuration tests/contact-form/phpunit.xml --testdox",
 		"test:mcp-abilities": "vendor/bin/phpunit --configuration wp-content/plugins/jazzsequence-mcp-abilities/phpunit.xml --testdox",
 		"test:rest-cache": "vendor/bin/phpunit --configuration tests/rest-cache/phpunit.xml --testdox",
-		"test:sunrise": "vendor/bin/phpunit --configuration tests/sunrise/phpunit.xml --testdox"
+		"test:sunrise": "vendor/bin/phpunit --configuration tests/sunrise/phpunit.xml --testdox",
+		"test:admin-rest-url": "vendor/bin/phpunit --configuration tests/admin-rest-url/phpunit.xml --testdox"
 	},
 	"scripts-descriptions": {
 		"test": "Run the PHPUnit suites. Needs a WordPress test library: set WP_TESTS_DIR, or install one at /tmp/wordpress-tests-lib.",
 		"test:contact-form": "PHPUnit: contact form mu-plugin.",
 		"test:mcp-abilities": "PHPUnit: MCP abilities plugin.",
 		"test:rest-cache": "PHPUnit: REST cache headers mu-plugin.",
-		"test:sunrise": "PHPUnit: sunrise.php drop-in. Does not load WordPress."
+		"test:sunrise": "PHPUnit: sunrise.php drop-in. Does not load WordPress.",
+		"test:admin-rest-url": "PHPUnit: admin REST URL mu-plugin. Does not load WordPress."
 	}
 }

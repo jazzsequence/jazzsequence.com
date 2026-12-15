@@ -56,6 +56,15 @@ Current version provides 13 introspection abilities:
 12. **`discover-capabilities`** - User roles and their capabilities
 13. **`discover-cron-jobs`** - Scheduled tasks with frequencies
 
+### Core WordPress Abilities
+
+WordPress core flags its own abilities with `meta.public`, but the MCP tool list is built from `meta.mcp.public`, so core abilities are registered yet never reach MCP on their own. The plugin sets `meta.mcp.public` (via `wp_register_ability_args`, WordPress 7.2+) on an allowlist, `get_exposed_core_abilities()`:
+
+- `core/get-site-info`, `core/get-user-info`, `core/get-environment-info`
+- `core/content-query`, `core/users-query`, `core/settings-get` (added in WordPress 7.2; read-only)
+
+It is an allowlist rather than every `core/` ability so a future core write ability is not exposed by accident. An explicit `meta.mcp.public` already set on an ability is left alone. `core/content-query` only covers post types registered with `show_in_abilities` (`post` and `page` by default).
+
 ### Content Management Abilities (Planned)
 
 Future releases will add:
