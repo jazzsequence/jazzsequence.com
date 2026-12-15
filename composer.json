@@ -45,6 +45,7 @@
 		"altis/cms": "*",
 		"altis/workflow": "*",
 		"cmb2/cmb2": "*",
+		"composer/installers": "2.4.0 as 1.12.0",
 		"humanmade/amf-unsplash": "*",
 		"humanmade/gaussholder": "*",
 		"humanmade/hm-redirects": "*",
