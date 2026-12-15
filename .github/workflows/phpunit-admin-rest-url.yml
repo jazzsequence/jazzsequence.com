@@ -1,0 +1,37 @@
+name: PHPUnit — admin REST URL
+
+on:
+  pull_request:
+    paths:
+      - 'wp-content/mu-plugins/admin-rest-url.php'
+      - 'tests/admin-rest-url/**'
+
+permissions:
+  contents: read
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+
+      # The root composer.json pulls some wordpress.org plugins from SVN, and
+      # ubuntu-latest does not ship svn. These tests don't use those
+      # plugins, but `composer install` fails without it.
+      - name: Install SVN
+        run: sudo apt-get install -y subversion
+
+      - name: Install root Composer dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      # No WordPress test library and no database: the logic is a pure function,
+      # and its tests stub the few WordPress functions the glue calls.
+      - name: Run PHPUnit
+        run: vendor/bin/phpunit --configuration tests/admin-rest-url/phpunit.xml --testdox
