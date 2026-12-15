@@ -39,6 +39,9 @@ function bootstrap(): void {
 	// Initialize audit logging.
 	Audit_Log\init();
 
+	// Flag the allowlisted core abilities as MCP-public before they register.
+	expose_core_abilities();
+
 	// Register MCP integration filter to expose ALL abilities.
 	register_mcp_integration();
 }
@@ -1035,6 +1038,66 @@ function execute_discovery_ability( string $ability_id, array $args ) {
 				)
 			);
 	}
+}
+
+/**
+ * Core abilities that should be reachable over MCP.
+ *
+ * Core flags its abilities with `meta.public`, but `register_mcp_integration()`
+ * only lists abilities whose `meta.mcp.public` is true, so without this they are
+ * registered yet never reach the MCP tool list. This is an allowlist (not every
+ * `core/` ability) so a future core write ability is not exposed by accident.
+ *
+ * @since 0.1.7
+ *
+ * @return string[] Ability names.
+ */
+function get_exposed_core_abilities(): array {
+	return [
+		'core/get-site-info',
+		'core/get-user-info',
+		'core/get-environment-info',
+		// Added in WordPress 7.2. Read-only, with row-level permission checks.
+		'core/content-query',
+		'core/users-query',
+		'core/settings-get',
+	];
+}
+
+/**
+ * Mark the allowlisted core abilities as public to MCP.
+ *
+ * Hooks `wp_register_ability_args` (WordPress 7.2+; a no-op on older versions),
+ * so the flag is set where the ability is registered and anything reading
+ * `meta.mcp.public` picks it up, not just our tool list. An explicit
+ * `meta.mcp.public` already on the ability is left alone.
+ *
+ * @since 0.1.7
+ */
+function expose_core_abilities(): void {
+	add_filter(
+		'wp_register_ability_args',
+		function ( $args, $name ) {
+			if ( ! is_array( $args ) || ! in_array( $name, get_exposed_core_abilities(), true ) ) {
+				return $args;
+			}
+
+			$meta = isset( $args['meta'] ) && is_array( $args['meta'] ) ? $args['meta'] : [];
+			$mcp  = isset( $meta['mcp'] ) && is_array( $meta['mcp'] ) ? $meta['mcp'] : [];
+
+			if ( ! isset( $mcp['public'] ) ) {
+				$mcp['public'] = true;
+				$mcp['type']   = $mcp['type'] ?? 'tool';
+			}
+
+			$meta['mcp']  = $mcp;
+			$args['meta'] = $meta;
+
+			return $args;
+		},
+		10,
+		2
+	);
 }
 
 /**

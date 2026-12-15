@@ -175,4 +175,137 @@ class Test_MCP_Integration extends WP_UnitTestCase {
 			'This test assumes wp_get_abilities exists. If it doesn\'t, filter should return config unchanged.'
 		);
 	}
+
+	/**
+	 * Run the wp_register_ability_args filter the way the registry does.
+	 *
+	 * @param string $name Ability name.
+	 * @param array  $args Registration args.
+	 * @return array Filtered args.
+	 */
+	private function filter_registration_args( string $name, array $args ): array {
+		return apply_filters( 'wp_register_ability_args', $args, $name );
+	}
+
+	/**
+	 * Allowlisted core abilities get meta.mcp.public, keeping their other meta.
+	 */
+	public function test_core_ability_is_flagged_public_to_mcp() {
+		$args = $this->filter_registration_args(
+			'core/users-query',
+			[
+				'meta' => [
+					'public'      => true,
+					'annotations' => [ 'readonly' => true ],
+				],
+			]
+		);
+
+		$this->assertTrue( $args['meta']['mcp']['public'] );
+		$this->assertSame( 'tool', $args['meta']['mcp']['type'] );
+		$this->assertTrue( $args['meta']['annotations']['readonly'], 'Existing meta should be preserved.' );
+	}
+
+	/**
+	 * An ability with no meta at all still ends up with a usable meta array.
+	 */
+	public function test_core_ability_without_meta_is_flagged() {
+		$args = $this->filter_registration_args( 'core/get-site-info', [] );
+
+		$this->assertTrue( $args['meta']['mcp']['public'] );
+	}
+
+	/**
+	 * Core abilities outside the allowlist are left untouched.
+	 */
+	public function test_non_allowlisted_core_ability_is_untouched() {
+		$args = [ 'meta' => [ 'public' => true ] ];
+
+		$this->assertSame( $args, $this->filter_registration_args( 'core/some-future-write-ability', $args ) );
+		$this->assertSame( $args, $this->filter_registration_args( 'other-plugin/users-query', $args ) );
+	}
+
+	/**
+	 * An explicit opt-out on the ability wins over the allowlist.
+	 */
+	public function test_explicit_mcp_opt_out_is_respected() {
+		$args = $this->filter_registration_args(
+			'core/settings-get',
+			[ 'meta' => [ 'mcp' => [ 'public' => false ] ] ]
+		);
+
+		$this->assertFalse( $args['meta']['mcp']['public'] );
+	}
+
+	/**
+	 * A malformed meta.mcp value is replaced rather than fataling.
+	 */
+	public function test_malformed_mcp_meta_does_not_fatal() {
+		$args = $this->filter_registration_args( 'core/get-user-info', [ 'meta' => [ 'mcp' => 'nope' ] ] );
+
+		$this->assertTrue( $args['meta']['mcp']['public'] );
+	}
+
+	/**
+	 * Register WordPress core's own abilities, which the test library unhooks for isolation.
+	 *
+	 * Runs the real core registration under the init hooks' names so the plugin's
+	 * `wp_register_ability_args` filter sees core's genuine metadata.
+	 *
+	 * @return string[] Names of the core abilities this registered.
+	 */
+	private function register_core_abilities(): array {
+		global $wp_current_filter;
+
+		$before = array_keys( wp_get_abilities() );
+
+		$wp_current_filter[] = 'wp_abilities_api_categories_init';
+		wp_register_core_ability_categories();
+		array_pop( $wp_current_filter );
+
+		$wp_current_filter[] = 'wp_abilities_api_init';
+		wp_register_core_abilities();
+		array_pop( $wp_current_filter );
+
+		return array_values( array_diff( array_keys( wp_get_abilities() ), $before ) );
+	}
+
+	/**
+	 * End to end: the core abilities WordPress registers reach the MCP tool list.
+	 *
+	 * Uses the real core registration, so it checks what core actually flags rather
+	 * than an assumption. The 7.2 abilities are the point of the allowlist, so on
+	 * 7.2+ every allowlisted ability must be registered and listed.
+	 */
+	public function test_registered_core_abilities_reach_tool_list() {
+		if ( ! function_exists( 'wp_register_core_abilities' ) || ! function_exists( 'wp_register_core_ability_categories' ) ) {
+			$this->markTestSkipped( 'This WordPress version has no core abilities.' );
+		}
+
+		$registered = $this->register_core_abilities();
+
+		try {
+			$expected = \JazzSequence\MCP_Abilities\get_exposed_core_abilities();
+			$filtered = apply_filters( 'mcp_adapter_default_server_config', [ 'tools' => [] ] );
+
+			$this->assertNotEmpty( $registered, 'Core should have registered abilities.' );
+
+			foreach ( array_intersect( $expected, $registered ) as $name ) {
+				$this->assertContains( $name, $filtered['tools'], "$name should be in the MCP tool list." );
+			}
+
+			if ( version_compare( get_bloginfo( 'version' ), '7.2', '>=' ) ) {
+				$this->assertSame( [], array_diff( $expected, $registered ), 'WordPress 7.2+ should register every allowlisted core ability.' );
+			}
+		} finally {
+			foreach ( $registered as $name ) {
+				wp_unregister_ability( $name );
+			}
+			foreach ( [ 'site', 'user', 'content' ] as $slug ) {
+				if ( wp_has_ability_category( $slug ) ) {
+					wp_unregister_ability_category( $slug );
+				}
+			}
+		}
+	}
 }
