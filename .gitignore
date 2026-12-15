@@ -29,6 +29,8 @@ wp-content/themes/*
 
 
 # Ignore core WordPress. We'll let those auto update
+# roots/wordpress-core-installer installs the roots/wordpress package here.
+wordpress/
 wp-admin/*
 wp-includes/*
 wp-content/index.php
