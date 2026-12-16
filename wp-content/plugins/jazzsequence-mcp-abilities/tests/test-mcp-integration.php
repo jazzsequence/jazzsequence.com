@@ -70,10 +70,12 @@ class Test_MCP_Integration extends WP_UnitTestCase {
 			}
 		);
 
+		$expected = is_multisite() ? 39 : 34;
+
 		$this->assertEquals(
-			34,
+			$expected,
 			count( $jazzsequence_tools ),
-			'Should add all 34 jazzsequence-mcp abilities to tools array'
+			"Should add all {$expected} jazzsequence-mcp abilities to tools array"
 		);
 	}
 

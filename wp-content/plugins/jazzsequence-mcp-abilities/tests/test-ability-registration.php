@@ -157,7 +157,8 @@ class Test_Ability_Registration extends WP_UnitTestCase {
 	/**
 	 * Test expected total count of abilities.
 	 *
-	 * Assumption: Plugin should register exactly 34 abilities total.
+	 * Assumption: Plugin registers exactly 34 abilities, plus 5 network discovery
+	 * abilities on multisite.
 	 */
 	public function test_correct_number_of_abilities_registered() {
 		$abilities = wp_get_abilities();
@@ -171,10 +172,12 @@ class Test_Ability_Registration extends WP_UnitTestCase {
 			ARRAY_FILTER_USE_BOTH
 		);
 
+		$expected = is_multisite() ? 39 : 34;
+
 		$this->assertEquals(
-			34,
+			$expected,
 			count( $jazzsequence_abilities ),
-			'Should register exactly 34 jazzsequence-mcp abilities'
+			"Should register exactly {$expected} jazzsequence-mcp abilities"
 		);
 	}
 }

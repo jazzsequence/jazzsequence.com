@@ -40,6 +40,30 @@ function to_markdown( $data, string $title = '' ): string {
 }
 
 /**
+ * Shape a discovery result as JSON data or markdown.
+ *
+ * @since 0.2.0
+ *
+ * @param array  $data   Discovery data.
+ * @param string $format Output format: json or markdown.
+ * @param string $title  Title used for markdown output.
+ * @return array Formatted response.
+ */
+function format_discovery_response( array $data, string $format, string $title = '' ): array {
+	if ( 'markdown' === $format ) {
+		return [
+			'content' => to_markdown( $data, $title ),
+			'format'  => 'markdown',
+		];
+	}
+
+	return [
+		'data'   => $data,
+		'format' => 'json',
+	];
+}
+
+/**
  * Convert an array to markdown format.
  *
  * @since 0.1.0

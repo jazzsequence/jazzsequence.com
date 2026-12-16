@@ -11,7 +11,7 @@ declare( strict_types=1 );
 
 namespace JazzSequence\MCP_Abilities\Abilities\Discovery;
 
-use function JazzSequence\MCP_Abilities\to_markdown;
+use function JazzSequence\MCP_Abilities\format_discovery_response;
 
 // Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
@@ -102,7 +102,10 @@ class Discovery_Engine {
 	}
 
 	/**
-	 * Discover active plugins.
+	 * Discover the plugins running on this site.
+	 *
+	 * Includes network-activated plugins, mu-plugins and drop-ins, not just the
+	 * site's own `active_plugins`.
 	 *
 	 * @since 0.1.0
 	 *
@@ -115,26 +118,57 @@ class Discovery_Engine {
 		}
 
 		$all_plugins    = get_plugins();
-		$active_plugins = get_option( 'active_plugins', [] );
+		$site_active    = (array) get_option( 'active_plugins', [] );
+		$network_active = is_multisite() ? array_keys( (array) get_site_option( 'active_sitewide_plugins', [] ) ) : [];
 		$data           = [];
 
-		foreach ( $active_plugins as $plugin_file ) {
+		/*
+		 * Network-activated plugins are stored as a network option, not in the site's
+		 * `active_plugins`, so they have to be read separately.
+		 */
+		foreach ( array_unique( array_merge( $site_active, $network_active ) ) as $plugin_file ) {
 			if ( ! isset( $all_plugins[ $plugin_file ] ) ) {
 				continue;
 			}
 
+			$is_network  = in_array( $plugin_file, $network_active, true );
 			$plugin_data = $all_plugins[ $plugin_file ];
 
 			$data[ $plugin_file ] = [
-				'name'        => $plugin_data['Name'],
-				'version'     => $plugin_data['Version'],
-				'description' => $plugin_data['Description'],
-				'author'      => $plugin_data['Author'],
-				'author_uri'  => $plugin_data['AuthorURI'],
-				'plugin_uri'  => $plugin_data['PluginURI'],
-				'network'     => $plugin_data['Network'] ?? false,
-				'text_domain' => $plugin_data['TextDomain'] ?? '',
+				'name'           => $plugin_data['Name'],
+				'version'        => $plugin_data['Version'],
+				'description'    => $plugin_data['Description'],
+				'author'         => $plugin_data['Author'],
+				'author_uri'     => $plugin_data['AuthorURI'],
+				'plugin_uri'     => $plugin_data['PluginURI'],
+				'network'        => $plugin_data['Network'] ?? false,
+				'network_active' => $is_network,
+				'source'         => $is_network ? 'network' : 'site',
+				'text_domain'    => $plugin_data['TextDomain'] ?? '',
 			];
+		}
+
+		// mu-plugins and drop-ins are always running but never appear in `active_plugins`.
+		$always_on = [
+			'mu-plugin' => get_mu_plugins(),
+			'drop-in'   => get_dropins(),
+		];
+
+		foreach ( $always_on as $source => $plugins ) {
+			foreach ( $plugins as $plugin_file => $plugin_data ) {
+				$data[ $plugin_file ] = [
+					'name'           => $plugin_data['Name'] ?? $plugin_file,
+					'version'        => $plugin_data['Version'] ?? '',
+					'description'    => $plugin_data['Description'] ?? '',
+					'author'         => $plugin_data['Author'] ?? '',
+					'author_uri'     => $plugin_data['AuthorURI'] ?? '',
+					'plugin_uri'     => $plugin_data['PluginURI'] ?? '',
+					'network'        => $plugin_data['Network'] ?? false,
+					'network_active' => false,
+					'source'         => $source,
+					'text_domain'    => $plugin_data['TextDomain'] ?? '',
+				];
+			}
 		}
 
 		return $this->format_response( $data, $format, 'Active Plugins' );
@@ -456,17 +490,7 @@ class Discovery_Engine {
 	 * @return array Formatted response.
 	 */
 	private function format_response( array $data, string $format, string $title = '' ): array {
-		if ( 'markdown' === $format ) {
-			return [
-				'content' => to_markdown( $data, $title ),
-				'format'  => 'markdown',
-			];
-		}
-
-		return [
-			'data'   => $data,
-			'format' => 'json',
-		];
+		return format_discovery_response( $data, $format, $title );
 	}
 
 	/**
