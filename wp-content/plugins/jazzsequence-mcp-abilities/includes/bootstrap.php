@@ -26,6 +26,7 @@ function bootstrap(): void {
 	require_once JSMCP_PLUGIN_DIR . 'includes/class-security.php';
 	require_once JSMCP_PLUGIN_DIR . 'includes/class-audit-log.php';
 	require_once JSMCP_PLUGIN_DIR . 'includes/helpers.php';
+	require_once JSMCP_PLUGIN_DIR . 'includes/network.php';
 
 	// Register ability category on the correct hook.
 	add_action( 'wp_abilities_api_categories_init', __NAMESPACE__ . '\\register_ability_category' );
@@ -38,6 +39,9 @@ function bootstrap(): void {
 
 	// Initialize audit logging.
 	Audit_Log\init();
+
+	// Let the MCP user read network-level data on multisite.
+	register_network_hooks();
 
 	// Flag the allowlisted core abilities as MCP-public before they register.
 	expose_core_abilities();
@@ -99,6 +103,9 @@ function register_abilities(): void {
 
 	// Configuration Management Abilities.
 	register_configuration_abilities();
+
+	// Network Discovery Abilities (multisite only).
+	register_network_abilities();
 }
 
 /**
@@ -124,7 +131,7 @@ function register_discovery_abilities(): void {
 		],
 		'discover-plugins'        => [
 			'label'       => __( 'Discover Plugins', 'jazzsequence-mcp-abilities' ),
-			'description' => __( 'List all active plugins with versions, descriptions, and capabilities they provide.', 'jazzsequence-mcp-abilities' ),
+			'description' => __( 'List the plugins running on a site with versions and descriptions: site-activated, network-activated (flagged network_active), mu-plugins and drop-ins. Each entry has a source.', 'jazzsequence-mcp-abilities' ),
 			'capability'  => 'activate_plugins',
 		],
 		'discover-theme-structure' => [
@@ -182,30 +189,54 @@ function register_discovery_abilities(): void {
 	foreach ( $discovery_abilities as $ability_id => $config ) {
 		$ability_name = JSMCP_ABILITY_CATEGORY . '/' . $ability_id;
 
+		if ( is_multisite() ) {
+			$config['description'] .= in_array( $ability_id, get_site_scoped_abilities(), true )
+				? ' ' . __( 'Pass site_id to read another site in the network.', 'jazzsequence-mcp-abilities' )
+				: ' ' . __( 'Reflects the code loaded on the site serving this endpoint; other sites in the network may register different ones. Use the network discovery abilities to see what is active elsewhere.', 'jazzsequence-mcp-abilities' );
+		}
+
+		$capability = $config['capability'];
+
+		/*
+		 * On multisite, activate_plugins maps to the network capability
+		 * manage_network_plugins unless Network Settings enables the Plugins menu for
+		 * site admins, so the AI Manager role is refused even on its own site.
+		 * Reading the plugin list is network-level information there, so the network
+		 * read capability is accepted as well.
+		 */
+		if ( 'discover-plugins' === $ability_id && is_multisite() ) {
+			$capability = [ $capability, NETWORK_READ_CAP ];
+		}
+
+		$scoped = scope_ability(
+			$ability_id,
+			[
+				'type'       => 'object',
+				'properties' => [
+					'format' => [
+						'type'        => 'string',
+						'enum'        => [ 'json', 'markdown' ],
+						'default'     => 'json',
+						'description' => __( 'Output format for the discovery results.', 'jazzsequence-mcp-abilities' ),
+					],
+				],
+			],
+			function ( $args ) use ( $ability_id ) {
+				return execute_discovery_ability( $ability_id, $args );
+			},
+			$capability
+		);
+
 		wp_register_ability(
 			$ability_name,
 			[
-				'label'       => $config['label'],
-				'description' => $config['description'],
-				'category'    => JSMCP_ABILITY_CATEGORY,
-				'input_schema' => [
-					'type'       => 'object',
-					'properties' => [
-						'format' => [
-							'type'        => 'string',
-							'enum'        => [ 'json', 'markdown' ],
-							'default'     => 'json',
-							'description' => __( 'Output format for the discovery results.', 'jazzsequence-mcp-abilities' ),
-						],
-					],
-				],
-				'execute_callback' => function ( $args ) use ( $ability_id ) {
-					return execute_discovery_ability( $ability_id, $args );
-				},
-				'permission_callback' => function () use ( $config ) {
-					return current_user_can( $config['capability'] );
-				},
-				'meta'        => [
+				'label'               => $config['label'],
+				'description'         => $config['description'],
+				'category'            => JSMCP_ABILITY_CATEGORY,
+				'input_schema'        => $scoped['input_schema'],
+				'execute_callback'    => $scoped['execute_callback'],
+				'permission_callback' => $scoped['permission_callback'],
+				'meta'                => [
 					'show_in_rest' => true,
 					'mcp'          => [
 						'public' => true,
@@ -398,17 +429,17 @@ function register_content_abilities(): void {
 	$manager = new Abilities\Content\Content_Manager();
 
 	foreach ( $content_abilities as $ability_id => $config ) {
+		$scoped = scope_ability( $ability_id, $config['input_schema'], [ $manager, $config['method'] ], $config['capability'] );
+
 		wp_register_ability(
 			JSMCP_ABILITY_CATEGORY . '/' . $ability_id,
 			[
 				'label'               => $config['label'],
 				'description'         => $config['description'],
 				'category'            => JSMCP_ABILITY_CATEGORY,
-				'input_schema'        => $config['input_schema'],
-				'execute_callback'    => [ $manager, $config['method'] ],
-				'permission_callback' => function () use ( $config ) {
-					return current_user_can( $config['capability'] );
-				},
+				'input_schema'        => $scoped['input_schema'],
+				'execute_callback'    => $scoped['execute_callback'],
+				'permission_callback' => $scoped['permission_callback'],
 				'meta'                => [
 					'show_in_rest' => true,
 					'mcp'          => [
@@ -567,17 +598,17 @@ function register_media_abilities(): void {
 	$manager = new Abilities\Media\Media_Manager();
 
 	foreach ( $media_abilities as $ability_id => $config ) {
+		$scoped = scope_ability( $ability_id, $config['input_schema'], [ $manager, $config['method'] ], $config['capability'] );
+
 		wp_register_ability(
 			JSMCP_ABILITY_CATEGORY . '/' . $ability_id,
 			[
 				'label'               => $config['label'],
 				'description'         => $config['description'],
 				'category'            => JSMCP_ABILITY_CATEGORY,
-				'input_schema'        => $config['input_schema'],
-				'execute_callback'    => [ $manager, $config['method'] ],
-				'permission_callback' => function () use ( $config ) {
-					return current_user_can( $config['capability'] );
-				},
+				'input_schema'        => $scoped['input_schema'],
+				'execute_callback'    => $scoped['execute_callback'],
+				'permission_callback' => $scoped['permission_callback'],
 				'meta'                => [
 					'show_in_rest' => true,
 					'mcp'          => [
@@ -716,17 +747,17 @@ function register_taxonomy_abilities(): void {
 	$manager = new Abilities\Taxonomy\Taxonomy_Manager();
 
 	foreach ( $taxonomy_abilities as $ability_id => $config ) {
+		$scoped = scope_ability( $ability_id, $config['input_schema'], [ $manager, $config['method'] ], $config['capability'] );
+
 		wp_register_ability(
 			JSMCP_ABILITY_CATEGORY . '/' . $ability_id,
 			[
 				'label'               => $config['label'],
 				'description'         => $config['description'],
 				'category'            => JSMCP_ABILITY_CATEGORY,
-				'input_schema'        => $config['input_schema'],
-				'execute_callback'    => [ $manager, $config['method'] ],
-				'permission_callback' => function () use ( $config ) {
-					return current_user_can( $config['capability'] );
-				},
+				'input_schema'        => $scoped['input_schema'],
+				'execute_callback'    => $scoped['execute_callback'],
+				'permission_callback' => $scoped['permission_callback'],
 				'meta'                => [
 					'show_in_rest' => true,
 					'mcp'          => [
@@ -853,17 +884,17 @@ function register_system_abilities(): void {
 	$manager = new Abilities\System\System_Manager();
 
 	foreach ( $system_abilities as $ability_id => $config ) {
+		$scoped = scope_ability( $ability_id, $config['input_schema'], [ $manager, $config['method'] ], $config['capability'] );
+
 		wp_register_ability(
 			JSMCP_ABILITY_CATEGORY . '/' . $ability_id,
 			[
 				'label'               => $config['label'],
 				'description'         => $config['description'],
 				'category'            => JSMCP_ABILITY_CATEGORY,
-				'input_schema'        => $config['input_schema'],
-				'execute_callback'    => [ $manager, $config['method'] ],
-				'permission_callback' => function () use ( $config ) {
-					return current_user_can( $config['capability'] );
-				},
+				'input_schema'        => $scoped['input_schema'],
+				'execute_callback'    => $scoped['execute_callback'],
+				'permission_callback' => $scoped['permission_callback'],
 				'meta'                => [
 					'show_in_rest' => true,
 					'mcp'          => [
@@ -948,19 +979,135 @@ function register_configuration_abilities(): void {
 	$manager = new Abilities\Config\Config_Manager();
 
 	foreach ( $config_abilities as $ability_id => $config ) {
+		$scoped = scope_ability( $ability_id, $config['input_schema'], [ $manager, $config['method'] ], $config['capability'] );
+
 		wp_register_ability(
 			JSMCP_ABILITY_CATEGORY . '/' . $ability_id,
 			[
 				'label'               => $config['label'],
 				'description'         => $config['description'],
 				'category'            => JSMCP_ABILITY_CATEGORY,
-				'input_schema'        => $config['input_schema'],
-				'execute_callback'    => [ $manager, $config['method'] ],
-				'permission_callback' => function () use ( $config ) {
-					return current_user_can( $config['capability'] );
+				'input_schema'        => $scoped['input_schema'],
+				'execute_callback'    => $scoped['execute_callback'],
+				'permission_callback' => $scoped['permission_callback'],
+				'meta'                => [
+					'show_in_rest' => true,
+					'mcp'          => [
+						'public' => true,
+						'type'   => 'tool',
+					],
+				],
+			]
+		);
+	}
+}
+
+/**
+ * Register network discovery abilities.
+ *
+ * Multisite only. Read-only, and gated by NETWORK_READ_CAP rather than super admin.
+ *
+ * @since 0.2.0
+ */
+function register_network_abilities(): void {
+	if ( ! function_exists( 'wp_register_ability' ) || ! is_multisite() ) {
+		return;
+	}
+
+	require_once JSMCP_PLUGIN_DIR . 'includes/abilities/network/class-network-discovery.php';
+
+	$format = [
+		'type'        => 'string',
+		'enum'        => [ 'json', 'markdown' ],
+		'default'     => 'json',
+		'description' => __( 'Output format for the discovery results.', 'jazzsequence-mcp-abilities' ),
+	];
+
+	$page = [
+		'number' => [
+			'type'        => 'integer',
+			'minimum'     => 1,
+			'maximum'     => 200,
+			'default'     => 50,
+			'description' => __( 'Results per page (maximum 200).', 'jazzsequence-mcp-abilities' ),
+		],
+		'paged'  => [
+			'type'        => 'integer',
+			'minimum'     => 1,
+			'default'     => 1,
+			'description' => __( 'Page number.', 'jazzsequence-mcp-abilities' ),
+		],
+	];
+
+	$network_abilities = [
+		'list-sites'                => [
+			'label'       => __( 'List Network Sites', 'jazzsequence-mcp-abilities' ),
+			'description' => __( 'List every site in the multisite network with its ID, domain and path, status flags (public, archived, spam, deleted, mature), name, URLs, language, active theme, active plugins and published post and page counts. Start here to find site IDs for the site_id parameter on other abilities.', 'jazzsequence-mcp-abilities' ),
+			'method'      => 'list_sites',
+			'properties'  => $page + [ 'format' => $format ],
+		],
+		'discover-network-plugins'  => [
+			'label'       => __( 'Discover Network Plugins', 'jazzsequence-mcp-abilities' ),
+			'description' => __( 'Plugins across the whole network: network-activated, activated on individual sites (with the site IDs), installed but inactive, missing from disk, plus mu-plugins and drop-ins.', 'jazzsequence-mcp-abilities' ),
+			'method'      => 'discover_network_plugins',
+			'properties'  => [ 'format' => $format ],
+		],
+		'discover-network-themes'   => [
+			'label'       => __( 'Discover Network Themes', 'jazzsequence-mcp-abilities' ),
+			'description' => __( 'Every installed theme with its version, parent, whether it is network-enabled, which sites it is active on, and any load error.', 'jazzsequence-mcp-abilities' ),
+			'method'      => 'discover_network_themes',
+			'properties'  => [ 'format' => $format ],
+		],
+		'discover-network-settings' => [
+			'label'       => __( 'Discover Network Settings', 'jazzsequence-mcp-abilities' ),
+			'description' => __( 'Network-wide configuration: the network record, main site, site and user counts, registration and upload settings, multisite constants (domain, subdomain install, sunrise) and the super admins. Secrets stored in network options are not included.', 'jazzsequence-mcp-abilities' ),
+			'method'      => 'discover_network_settings',
+			'properties'  => [ 'format' => $format ],
+		],
+		'list-network-users'        => [
+			'label'       => __( 'List Network Users', 'jazzsequence-mcp-abilities' ),
+			'description' => __( 'Users across the network with the sites they belong to and their role on each, and whether they are super admins. Email addresses are not included.', 'jazzsequence-mcp-abilities' ),
+			'method'      => 'list_network_users',
+			'properties'  => $page + [
+				'search'            => [
+					'type'        => 'string',
+					'description' => __( 'Match against login, nicename and display name.', 'jazzsequence-mcp-abilities' ),
+				],
+				'site_id'           => [
+					'type'        => 'integer',
+					'description' => __( 'Only users who belong to this site.', 'jazzsequence-mcp-abilities' ),
+				],
+				'super_admins_only' => [
+					'type'        => 'boolean',
+					'description' => __( 'Only super admins.', 'jazzsequence-mcp-abilities' ),
+				],
+				'format'            => $format,
+			],
+		],
+	];
+
+	$discovery = new Abilities\Network\Network_Discovery();
+
+	foreach ( $network_abilities as $ability_id => $config ) {
+		wp_register_ability(
+			JSMCP_ABILITY_CATEGORY . '/' . $ability_id,
+			[
+				'label'               => $config['label'],
+				'description'         => $config['description'],
+				'category'            => JSMCP_ABILITY_CATEGORY,
+				'input_schema'        => [
+					'type'       => 'object',
+					'properties' => $config['properties'],
+				],
+				'execute_callback'    => static function ( $args = [] ) use ( $discovery, $config ) {
+					return $discovery->{$config['method']}( is_array( $args ) ? $args : [] );
+				},
+				'permission_callback' => static function () {
+					return current_user_can( NETWORK_READ_CAP );
 				},
 				'meta'                => [
 					'show_in_rest' => true,
+					'annotations'  => [ 'readonly' => true ],
 					'mcp'          => [
 						'public' => true,
 						'type'   => 'tool',
