@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8e2e3546b3541b954a70428e2c6e0fe2",
+    "content-hash": "6b086f9b600035e917f57725b26e7f53",
     "packages": [
         {
             "name": "10up/simple-local-avatars",
@@ -327,27 +327,24 @@
         },
         {
             "name": "cmb2/cmb2",
-            "version": "v2.10.1",
+            "version": "v2.13.5",
             "source": {
                 "type": "git",
                 "url": "https://github.com/CMB2/CMB2.git",
-                "reference": "4afc4bb7b92ab6d93aac2247c9a84af773e42532"
+                "reference": "c4d9cfa1a1a8707b22140a5bec1749b74f9829f0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/CMB2/CMB2/zipball/4afc4bb7b92ab6d93aac2247c9a84af773e42532",
-                "reference": "4afc4bb7b92ab6d93aac2247c9a84af773e42532",
+                "url": "https://api.github.com/repos/CMB2/CMB2/zipball/c4d9cfa1a1a8707b22140a5bec1749b74f9829f0",
+                "reference": "c4d9cfa1a1a8707b22140a5bec1749b74f9829f0",
                 "shasum": ""
             },
             "require": {
-                "php": ">5.2.4"
+                "php": ">7.4"
             },
             "require-dev": {
-                "apigen/apigen": "4.1.2",
-                "awesomemotive/am-cli-tools": ">=1.3.1",
-                "nette/utils": "2.5.3",
-                "phpunit/phpunit": "^6.5",
-                "yoast/phpunit-polyfills": "^1.0"
+                "phpunit/phpunit": "^9.6",
+                "yoast/phpunit-polyfills": "^1.1"
             },
             "suggest": {
                 "composer/installers": "~1.0"
@@ -382,7 +379,7 @@
                 "issues": "https://github.com/CMB2/CMB2/issues",
                 "source": "http://wordpress.org/support/plugin/cmb2"
             },
-            "time": "2022-02-22T14:15:16+00:00"
+            "time": "2026-10-26T23:16:04+00:00"
         },
         {
             "name": "composer/installers",
@@ -634,42 +631,6 @@
             "time": "2018-06-28T20:32:51+00:00"
         },
         {
-            "name": "humanmade/amf-unsplash",
-            "version": "0.3.0",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/humanmade/amf-unsplash.git",
-                "reference": "95b1cacb852a0a46178301c8757e1c985ca3a350"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/humanmade/amf-unsplash/zipball/95b1cacb852a0a46178301c8757e1c985ca3a350",
-                "reference": "95b1cacb852a0a46178301c8757e1c985ca3a350",
-                "shasum": ""
-            },
-            "require": {
-                "humanmade/asset-manager-framework": "^0.13.0",
-                "php": ">=7.2"
-            },
-            "type": "wordpress-plugin",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Human Made",
-                    "homepage": "https://humanmade.com/"
-                }
-            ],
-            "description": "Bring Unsplash directly into your WordPress media library.",
-            "support": {
-                "issues": "https://github.com/humanmade/amf-unsplash/issues",
-                "source": "https://github.com/humanmade/amf-unsplash/tree/0.3.0"
-            },
-            "time": "2021-09-27T14:31:52+00:00"
-        },
-        {
             "name": "humanmade/asset-loader",
             "version": "v1.0.2",
             "source": {
@@ -704,54 +665,6 @@
                 "source": "https://github.com/humanmade/asset-loader/tree/v1.0.2"
             },
             "time": "2026-08-12T10:55:35+00:00"
-        },
-        {
-            "name": "humanmade/asset-manager-framework",
-            "version": "0.13.7",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/humanmade/asset-manager-framework.git",
-                "reference": "af44a6bf6cafcee20504d9342f96ccf43c5b2afd"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/humanmade/asset-manager-framework/zipball/af44a6bf6cafcee20504d9342f96ccf43c5b2afd",
-                "reference": "af44a6bf6cafcee20504d9342f96ccf43c5b2afd",
-                "shasum": ""
-            },
-            "require": {
-                "composer/installers": "~1.0 || ~2.0",
-                "php": ">=7.2"
-            },
-            "require-dev": {
-                "automattic/phpcs-neutron-ruleset": "^3.2",
-                "dealerdirect/phpcodesniffer-composer-installer": "^0.7.2",
-                "phpcompatibility/phpcompatibility-wp": "~2.1.0",
-                "wp-coding-standards/wpcs": "~2.2.0"
-            },
-            "type": "wordpress-plugin",
-            "autoload": {
-                "psr-4": {
-                    "AssetManagerFramework\\": "inc/"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Human Made",
-                    "homepage": "https://humanmade.com/"
-                }
-            ],
-            "description": "A framework for overriding the WordPress media library with an external asset provider.",
-            "homepage": "https://github.com/humanmade/asset-manager-framework/",
-            "support": {
-                "issues": "https://github.com/humanmade/asset-manager-framework/issues",
-                "source": "https://github.com/humanmade/asset-manager-framework/tree/0.13.7"
-            },
-            "time": "2026-11-23T09:17:24+00:00"
         },
         {
             "name": "humanmade/clean-html",
@@ -789,48 +702,6 @@
                 "source": "https://github.com/humanmade/clean-html/tree/master"
             },
             "time": "2020-06-09T13:13:07+00:00"
-        },
-        {
-            "name": "humanmade/gaussholder",
-            "version": "1.1.6",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/humanmade/Gaussholder.git",
-                "reference": "41663ae0505d19768f26c57935f077fe59af59db"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/humanmade/Gaussholder/zipball/41663ae0505d19768f26c57935f077fe59af59db",
-                "reference": "41663ae0505d19768f26c57935f077fe59af59db",
-                "shasum": ""
-            },
-            "require": {
-                "composer/installers": "~1.0",
-                "php": ">=5.3"
-            },
-            "type": "wordpress-plugin",
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Contributors",
-                    "homepage": "https://github.com/humanmade/Gaussholder/graphs/contributors"
-                }
-            ],
-            "description": "Fast and lightweight image previews for WordPress",
-            "keywords": [
-                "images",
-                "plugin",
-                "wordpress"
-            ],
-            "support": {
-                "issues": "https://github.com/humanmade/Gaussholder/issues",
-                "source": "https://github.com/humanmade/Gaussholder/releases",
-                "wiki": "https://github.com/humanmade/Gaussholder/wiki"
-            },
-            "time": "2022-10-26T16:13:29+00:00"
         },
         {
             "name": "humanmade/hm-redirects",
@@ -1275,20 +1146,20 @@
         },
         {
             "name": "jazzsequence/games-collector",
-            "version": "2.0.0",
+            "version": "2.1.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jazzsequence/games-collector.git",
-                "reference": "6974f18af285d761e7b0778f23f9ba668e576395"
+                "reference": "c11bf2207fd6823ad221ff0207fd9acc53198146"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jazzsequence/games-collector/zipball/6974f18af285d761e7b0778f23f9ba668e576395",
-                "reference": "6974f18af285d761e7b0778f23f9ba668e576395",
+                "url": "https://api.github.com/repos/jazzsequence/games-collector/zipball/c11bf2207fd6823ad221ff0207fd9acc53198146",
+                "reference": "c11bf2207fd6823ad221ff0207fd9acc53198146",
                 "shasum": ""
             },
             "require": {
-                "cmb2/cmb2": "~2.10.1",
+                "cmb2/cmb2": "^2.10",
                 "harvesthq/chosen": "^1.8",
                 "johnbillion/extended-cpts": "^5.0"
             },
@@ -1314,41 +1185,9 @@
             "description": "A WordPress plugin to catalog all your tabletop (or other) games in your WordPress site and display a list of games in your collection.",
             "support": {
                 "issues": "https://github.com/jazzsequence/games-collector/issues",
-                "source": "https://github.com/jazzsequence/games-collector/tree/2.0.0"
+                "source": "https://github.com/jazzsequence/games-collector/tree/2.1.0"
             },
-            "time": "2026-03-17T22:36:46+00:00"
-        },
-        {
-            "name": "jazzsequence/jz-222",
-            "version": "dev-main",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/jazzsequence/jz-222.git",
-                "reference": "ea4de73b220b7cd72987066513b8135682a4865e"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/jazzsequence/jz-222/zipball/ea4de73b220b7cd72987066513b8135682a4865e",
-                "reference": "ea4de73b220b7cd72987066513b8135682a4865e",
-                "shasum": ""
-            },
-            "default-branch": true,
-            "type": "wordpress-theme",
-            "license": [
-                "MIT"
-            ],
-            "authors": [
-                {
-                    "name": "Chris Reynolds",
-                    "email": "chris@jazzsequence.com"
-                }
-            ],
-            "description": "Experimental child theme for Twenty Twenty-Two",
-            "support": {
-                "source": "https://github.com/jazzsequence/jz-222/tree/main",
-                "issues": "https://github.com/jazzsequence/jz-222/issues"
-            },
-            "time": "2022-01-28T22:32:27+00:00"
+            "time": "2026-12-16T05:45:58+00:00"
         },
         {
             "name": "jazzsequence/recipe-box",
@@ -2463,37 +2302,6 @@
             "time": "2026-09-29T13:03:58+00:00"
         },
         {
-            "name": "wp-plugin/litespeed-cache",
-            "version": "7.9.5",
-            "source": {
-                "type": "svn",
-                "url": "https://plugins.svn.wordpress.org/litespeed-cache/",
-                "reference": "tags/7.9.5"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/litespeed-cache.7.9.5.zip"
-            },
-            "require": {
-                "composer/installers": "~1.0|~2.0"
-            },
-            "type": "wordpress-plugin",
-            "notification-url": "https://wp-packages.org/downloads",
-            "authors": [
-                {
-                    "name": "LiteSpeed Technologies"
-                }
-            ],
-            "description": "All-in-one unbeatable acceleration & PageSpeed improvement: caching, image/CSS/JS optimization...",
-            "homepage": "https://www.litespeedtech.com/products/cache-plugins/wordpress-acceleration",
-            "support": {
-                "changelog": "https://wordpress.org/plugins/litespeed-cache/#developers",
-                "issues": "https://wordpress.org/support/plugin/litespeed-cache",
-                "source": "https://plugins.svn.wordpress.org/litespeed-cache"
-            },
-            "time": "2026-12-10T21:05:45+00:00"
-        },
-        {
             "name": "wp-plugin/ninja-forms",
             "version": "3.16.3",
             "source": {
@@ -2554,37 +2362,6 @@
                 "source": "https://plugins.svn.wordpress.org/organize-series"
             },
             "time": "2026-12-10T15:30:36+00:00"
-        },
-        {
-            "name": "wp-plugin/pantheon-content-publisher",
-            "version": "1.4.3",
-            "source": {
-                "type": "svn",
-                "url": "https://plugins.svn.wordpress.org/pantheon-content-publisher/",
-                "reference": "tags/1.4.3"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/pantheon-content-publisher.1.4.3.zip"
-            },
-            "require": {
-                "composer/installers": "~1.0|~2.0"
-            },
-            "type": "wordpress-plugin",
-            "notification-url": "https://wp-packages.org/downloads",
-            "authors": [
-                {
-                    "name": "Pantheon Systems"
-                }
-            ],
-            "description": "The Pantheon Content Publisher plugin for WordPress enables seamless content publishing from Google Drive and Google Docs directly to WordPress sites.",
-            "homepage": "https://wordpress.org/plugins/pantheon-content-publisher/",
-            "support": {
-                "changelog": "https://wordpress.org/plugins/pantheon-content-publisher/#developers",
-                "issues": "https://wordpress.org/support/plugin/pantheon-content-publisher",
-                "source": "https://plugins.svn.wordpress.org/pantheon-content-publisher"
-            },
-            "time": "2026-11-04T18:59:14+00:00"
         },
         {
             "name": "wp-plugin/patchstack",
@@ -3125,18 +2902,6 @@
                 "source": "https://themes.svn.wordpress.org/twentytwentytwo"
             },
             "time": "2026-09-29T13:03:58+00:00"
-        },
-        {
-            "name": "wpackagist-plugin/wp-syntax",
-            "version": "1.2",
-            "dist": {
-                "type": "zip",
-                "url": "https://downloads.wordpress.org/plugin/wp-syntax.1.2.zip"
-            },
-            "require": {
-                "composer/installers": "~1.0"
-            },
-            "type": "wordpress-plugin"
         },
         {
             "name": "yoast/duplicate-post",
@@ -6203,8 +5968,7 @@
     ],
     "minimum-stability": "dev",
     "stability-flags": {
-        "humanmade/wordpress-importer": 20,
-        "jazzsequence/jz-222": 20
+        "humanmade/wordpress-importer": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
@@ -6213,5 +5977,5 @@
     "platform-overrides": {
         "php": "8.2"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.6.0"
 }
