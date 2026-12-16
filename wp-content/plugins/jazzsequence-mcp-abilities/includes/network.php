@@ -126,6 +126,24 @@ function get_requested_site_id( $input ): ?int {
 }
 
 /**
+ * Whether the current user has at least one of the given capabilities.
+ *
+ * @since 0.2.0
+ *
+ * @param string|string[] $capabilities Capability, or alternatives where any one is enough.
+ * @return bool True if the user has any of them.
+ */
+function current_user_can_any( $capabilities ): bool {
+	foreach ( (array) $capabilities as $capability ) {
+		if ( current_user_can( $capability ) ) {
+			return true;
+		}
+	}
+
+	return false;
+}
+
+/**
  * Run a callback against another site, always restoring the current one.
  *
  * @since 0.2.0
@@ -190,15 +208,15 @@ function get_site_context( int $site_id ): array {
  *
  * @since 0.2.0
  *
- * @param string   $ability_id   Ability ID, without the category prefix.
- * @param array    $input_schema The ability's input schema.
- * @param callable $execute      The ability's execute callback.
- * @param string   $capability   Capability needed on the current site.
+ * @param string          $ability_id   Ability ID, without the category prefix.
+ * @param array           $input_schema The ability's input schema.
+ * @param callable        $execute      The ability's execute callback.
+ * @param string|string[] $capability   Capability needed on the current site; with several, any one is enough.
  * @return array{input_schema: array, execute_callback: callable, permission_callback: callable}
  */
-function scope_ability( string $ability_id, array $input_schema, callable $execute, string $capability ): array {
+function scope_ability( string $ability_id, array $input_schema, callable $execute, $capability ): array {
 	$permission = static function () use ( $capability ) {
-		return current_user_can( $capability );
+		return current_user_can_any( $capability );
 	};
 
 	if ( ! is_multisite() || ! in_array( $ability_id, get_site_scoped_abilities(), true ) ) {
@@ -242,7 +260,7 @@ function scope_ability( string $ability_id, array $input_schema, callable $execu
 			return $result;
 		},
 		'permission_callback' => static function ( $input = null ) use ( $capability ) {
-			if ( ! current_user_can( $capability ) ) {
+			if ( ! current_user_can_any( $capability ) ) {
 				return false;
 			}
 

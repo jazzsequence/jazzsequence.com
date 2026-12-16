@@ -78,6 +78,8 @@ Write abilities never take `site_id`.
 
 Network abilities, and `site_id` on any ability, need the `jsmcp_read_network` capability in addition to the ability's own capability. Super admins have it. The MCP user (`claude-mcp`) is granted it in code, not through a role, so nothing else gets it. Return `false` from the `jsmcp_grant_network_read` filter to keep the MCP user to its own site. The capability only unlocks reads: activating plugins, changing network settings and managing sites are not available.
 
+On multisite, `discover-plugins` also accepts `jsmcp_read_network` in place of `activate_plugins`. WordPress maps `activate_plugins` to the network capability `manage_network_plugins` unless Network Settings enables the Plugins menu for site admins, so without this the AI Manager role would be refused the plugin list.
+
 ### Core WordPress Abilities
 
 WordPress core flags its own abilities with `meta.public`, but the MCP tool list is built from `meta.mcp.public`, so core abilities are registered yet never reach MCP on their own. The plugin sets `meta.mcp.public` (via `wp_register_ability_args`, WordPress 7.2+) on an allowlist, `get_exposed_core_abilities()`:

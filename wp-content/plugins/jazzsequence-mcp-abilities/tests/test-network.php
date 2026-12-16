@@ -482,6 +482,66 @@ class Test_Network extends WP_UnitTestCase {
 	}
 
 	/**
+	 * The MCP user, with its real role and no membership of other sites, can use everything.
+	 *
+	 * Guards against capability checks that only a super admin or a plain administrator
+	 * passes: on multisite activate_plugins maps to manage_network_plugins, which the
+	 * AI Manager role does not have.
+	 */
+	public function test_mcp_user_with_real_role_can_use_network_abilities() {
+		$this->require_multisite();
+
+		update_blog_option( $this->site_a, 'jsmcp_probe', 'from-a' );
+
+		$this->assertNotNull( get_role( 'ai_manager' ), 'The role is registered on init.' );
+
+		$user_id = self::factory()->user->create(
+			[
+				'role'       => 'ai_manager',
+				'user_login' => 'claude-mcp',
+			]
+		);
+
+		wp_set_current_user( $user_id );
+
+		$this->assertFalse( is_super_admin( $user_id ) );
+		$this->assertFalse( is_user_member_of_blog( $user_id, $this->site_a ) );
+		$this->assertFalse( user_can( $user_id, 'manage_network' ) );
+
+		$network_ids = [
+			'list-sites',
+			'discover-network-plugins',
+			'discover-network-themes',
+			'discover-network-settings',
+			'list-network-users',
+		];
+
+		foreach ( $network_ids as $id ) {
+			$this->assertNotWPError( wp_get_ability( 'jazzsequence-mcp/' . $id )->execute( [] ), $id );
+		}
+
+		foreach ( [ 'discover-plugins', 'discover-menus', 'discover-options', 'discover-capabilities', 'discover-cron-jobs', 'query-posts' ] as $id ) {
+			$result = wp_get_ability( 'jazzsequence-mcp/' . $id )->execute( [ 'site_id' => $this->site_a ] );
+
+			$this->assertNotWPError( $result, $id );
+			$this->assertSame( $this->site_a, $result['site']['id'], $id );
+		}
+
+		$own = wp_get_ability( 'jazzsequence-mcp/discover-plugins' )->execute( [] );
+
+		$this->assertNotWPError( $own, 'discover-plugins on its own site' );
+
+		$option = wp_get_ability( 'jazzsequence-mcp/get-option' )->execute(
+			[
+				'option_name' => 'jsmcp_probe',
+				'site_id'     => $this->site_a,
+			]
+		);
+
+		$this->assertSame( 'from-a', $option['value'] );
+	}
+
+	/**
 	 * Network abilities are registered, read-only, public to MCP and gated.
 	 */
 	public function test_network_abilities_registered_and_gated() {

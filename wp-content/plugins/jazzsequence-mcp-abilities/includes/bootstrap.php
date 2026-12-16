@@ -195,6 +195,19 @@ function register_discovery_abilities(): void {
 				: ' ' . __( 'Reflects the code loaded on the site serving this endpoint; other sites in the network may register different ones. Use the network discovery abilities to see what is active elsewhere.', 'jazzsequence-mcp-abilities' );
 		}
 
+		$capability = $config['capability'];
+
+		/*
+		 * On multisite, activate_plugins maps to the network capability
+		 * manage_network_plugins unless Network Settings enables the Plugins menu for
+		 * site admins, so the AI Manager role is refused even on its own site.
+		 * Reading the plugin list is network-level information there, so the network
+		 * read capability is accepted as well.
+		 */
+		if ( 'discover-plugins' === $ability_id && is_multisite() ) {
+			$capability = [ $capability, NETWORK_READ_CAP ];
+		}
+
 		$scoped = scope_ability(
 			$ability_id,
 			[
@@ -211,7 +224,7 @@ function register_discovery_abilities(): void {
 			function ( $args ) use ( $ability_id ) {
 				return execute_discovery_ability( $ability_id, $args );
 			},
-			$config['capability']
+			$capability
 		);
 
 		wp_register_ability(
