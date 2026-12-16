@@ -97,3 +97,9 @@ jobs:
       - name: Run PHPUnit
         run: vendor/bin/phpunit --testdox
         working-directory: ${{ env.PLUGIN_DIR }}
+
+      - name: Run PHPUnit (multisite)
+        run: vendor/bin/phpunit --testdox
+        working-directory: ${{ env.PLUGIN_DIR }}
+        env:
+          WP_MULTISITE: '1'

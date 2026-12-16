@@ -44,7 +44,7 @@ Current version provides 13 introspection abilities:
 
 1. **`discover-post-types`** - All post types with schemas, capabilities, supports, registered meta
 2. **`discover-taxonomies`** - All taxonomies, terms, hierarchies, relationships
-3. **`discover-plugins`** - Active plugins with versions and capabilities
+3. **`discover-plugins`** - Plugins running on a site: site-activated, network-activated (`network_active`), mu-plugins and drop-ins, each with a `source`
 4. **`discover-theme-structure`** - Theme architecture, templates, widget areas, features
 5. **`discover-custom-fields`** - CMB2 fields, ACF groups, registered meta
 6. **`discover-menus`** - Menu locations, menus, full menu structures
@@ -55,6 +55,30 @@ Current version provides 13 introspection abilities:
 11. **`discover-rewrite-rules`** - Permalink structure, custom rewrites
 12. **`discover-capabilities`** - User roles and their capabilities
 13. **`discover-cron-jobs`** - Scheduled tasks with frequencies
+
+### Multisite Network Abilities (Read-Only)
+
+On a multisite install the plugin also registers five network discovery abilities, so the MCP can see the whole network and not only the site serving its endpoint. On a single site they are not registered.
+
+- **`list-sites`** - Every site: ID, domain and path, status flags (public, archived, spam, deleted, mature), name, URLs, language, active theme, active plugins and published post and page counts. Paginated (`number`, `paged`).
+- **`discover-network-plugins`** - Network-activated plugins, plugins activated on individual sites (with the site IDs), installed but inactive plugins, active plugins missing from disk, mu-plugins and drop-ins.
+- **`discover-network-themes`** - Installed themes with version, parent, whether they are network-enabled, the sites they are active on, and any load error.
+- **`discover-network-settings`** - The network record, main site, site and user counts, registration and upload settings, multisite constants (domain, subdomain install, `SUNRISE`) and the super admins. Only an allowlist of network options is returned, because sitemeta also holds secrets; extend it with the `jsmcp_network_option_names` filter.
+- **`list-network-users`** - Users with the sites they belong to and their role on each. Filter by `search`, `site_id` or `super_admins_only`. Email addresses are not returned.
+
+#### Targeting another site
+
+These existing abilities accept an optional `site_id` and read that site instead: `discover-plugins`, `discover-menus`, `discover-options`, `discover-capabilities`, `discover-cron-jobs`, `get-post`, `query-posts`, `get-term`, `get-media` and `get-option`. The response carries a `site` block naming the site it came from. Use `list-sites` to find IDs.
+
+`site_id` reads that site's database. It does not load that site's plugins or theme. So abilities that describe code registered at runtime (`discover-post-types`, `discover-taxonomies`, `discover-custom-fields`, `discover-shortcodes`, `discover-blocks`, `discover-hooks`, `discover-rewrite-rules`, `discover-theme-structure`) do not take `site_id`, and on multisite their descriptions say they reflect the site serving the endpoint. To see another site's registered post types or blocks, point an MCP client at that site's own endpoint.
+
+Write abilities never take `site_id`.
+
+#### Permissions
+
+Network abilities, and `site_id` on any ability, need the `jsmcp_read_network` capability in addition to the ability's own capability. Super admins have it. The MCP user (`claude-mcp`) is granted it in code, not through a role, so nothing else gets it. Return `false` from the `jsmcp_grant_network_read` filter to keep the MCP user to its own site. The capability only unlocks reads: activating plugins, changing network settings and managing sites are not available.
+
+On multisite, `discover-plugins` also accepts `jsmcp_read_network` in place of `activate_plugins`. WordPress maps `activate_plugins` to the network capability `manage_network_plugins` unless Network Settings enables the Plugins menu for site admins, so without this the AI Manager role would be refused the plugin list.
 
 ### Core WordPress Abilities
 
@@ -196,9 +220,12 @@ jazzsequence-mcp-abilities/
 │   ├── class-security.php            # Security & auth management
 │   ├── class-audit-log.php           # Audit logging
 │   ├── helpers.php                   # Utility functions
+│   ├── network.php                   # Multisite helpers: site switching, site_id scoping, network capability
 │   ├── abilities/
-│   │   └── discovery/
-│   │       └── class-discovery-engine.php  # Discovery implementations
+│   │   ├── discovery/
+│   │   │   └── class-discovery-engine.php  # Discovery implementations
+│   │   └── network/
+│   │       └── class-network-discovery.php # Network discovery (multisite)
 │   └── templates/
 │       └── admin-page.php            # Admin UI template
 └── README.md
