@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "8e2e3546b3541b954a70428e2c6e0fe2",
+    "content-hash": "6b086f9b600035e917f57725b26e7f53",
     "packages": [
         {
             "name": "10up/simple-local-avatars",
@@ -6203,8 +6203,7 @@
     ],
     "minimum-stability": "dev",
     "stability-flags": {
-        "humanmade/wordpress-importer": 20,
-        "jazzsequence/jz-222": 20
+        "humanmade/wordpress-importer": 20
     },
     "prefer-stable": true,
     "prefer-lowest": false,
@@ -6213,5 +6212,5 @@
     "platform-overrides": {
         "php": "8.2"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.6.0"
 }
