@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "0ffca25697b7890bd3faac7aaa408199",
+    "content-hash": "54b75d6af739fd3cf4f51f9d26173037",
     "packages": [
         {
             "name": "10up/simple-local-avatars",
@@ -2209,6 +2209,37 @@
             "time": "2026-09-29T13:03:58+00:00"
         },
         {
+            "name": "wp-plugin/duplicate-post",
+            "version": "4.7",
+            "source": {
+                "type": "svn",
+                "url": "https://plugins.svn.wordpress.org/duplicate-post/",
+                "reference": "tags/4.7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://downloads.wordpress.org/plugin/duplicate-post.4.7.zip"
+            },
+            "require": {
+                "composer/installers": "~1.0|~2.0"
+            },
+            "type": "wordpress-plugin",
+            "notification-url": "https://wp-packages.org/downloads",
+            "authors": [
+                {
+                    "name": "Yoast"
+                }
+            ],
+            "description": "The go-to tool for cloning posts and pages, including the powerful Rewrite & Republish feature.",
+            "homepage": "https://yoast.com/wordpress/plugins/duplicate-post/",
+            "support": {
+                "changelog": "https://wordpress.org/plugins/duplicate-post/#developers",
+                "issues": "https://wordpress.org/support/plugin/duplicate-post",
+                "source": "https://plugins.svn.wordpress.org/duplicate-post"
+            },
+            "time": "2026-10-06T13:22:12+00:00"
+        },
+        {
             "name": "wp-plugin/glotpress",
             "version": "4.1.0",
             "source": {
@@ -2933,61 +2964,6 @@
                 "source": "https://themes.svn.wordpress.org/twentytwentytwo"
             },
             "time": "2026-09-29T13:03:58+00:00"
-        },
-        {
-            "name": "yoast/duplicate-post",
-            "version": "4.6",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/Yoast-dist/duplicate-post.git",
-                "reference": "db85005366144846cac3b07632488a6da92876f5"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/Yoast-dist/duplicate-post/zipball/db85005366144846cac3b07632488a6da92876f5",
-                "reference": "db85005366144846cac3b07632488a6da92876f5",
-                "shasum": ""
-            },
-            "require": {
-                "composer/installers": "^1.12.0 || ^2.0",
-                "php": "^7.4 || ^8.0"
-            },
-            "require-dev": {
-                "yoast/wp-test-utils": "^1.2.1",
-                "yoast/yoastcs": "^3.3.0"
-            },
-            "type": "wordpress-plugin",
-            "autoload": {
-                "classmap": [
-                    "src/"
-                ]
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "GPL-2.0-or-later"
-            ],
-            "authors": [
-                {
-                    "name": "Enrico Battocchi & Team Yoast",
-                    "email": "support@yoast.com",
-                    "homepage": "https://yoast.com"
-                }
-            ],
-            "description": "The go-to tool for cloning posts and pages, including the powerful Rewrite & Republish feature.",
-            "homepage": "https://wordpress.org/plugins/duplicate-post/",
-            "keywords": [
-                "clone",
-                "copy",
-                "post",
-                "wordpress"
-            ],
-            "support": {
-                "forum": "https://wordpress.org/support/plugin/duplicate-post",
-                "issues": "https://github.com/Yoast/duplicate-post/issues",
-                "security": "https://yoast.com/security-program/",
-                "source": "https://github.com/Yoast/duplicate-post"
-            },
-            "time": "2026-03-09T10:26:52+00:00"
         }
     ],
     "packages-dev": [
@@ -5989,12 +5965,6 @@
             "version": "2.4.0.0",
             "alias": "1.12.0",
             "alias_normalized": "1.12.0.0"
-        },
-        {
-            "package": "yoast/duplicate-post",
-            "version": "4.6.0.0",
-            "alias": "4.1.3",
-            "alias_normalized": "4.1.3.0"
         }
     ],
     "minimum-stability": "dev",
