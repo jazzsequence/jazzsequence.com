@@ -70,7 +70,7 @@
 		"wp-plugin/ninja-forms": "*",
 		"wp-plugin/organize-series": "*",
 		"wp-plugin/patchstack": "*",
-		"yoast/duplicate-post": "4.7 as 4.1.3",
+		"yoast/duplicate-post": "4.6 as 4.1.3",
 		"wp-plugin/plugins-garbage-collector": "*",
 		"wp-plugin/progress-bar": "*",
 		"wp-plugin/query-monitor": "*",
