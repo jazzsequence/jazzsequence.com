@@ -1069,16 +1069,16 @@
         },
         {
             "name": "jazzsequence/address-book",
-            "version": "0.4.0",
+            "version": "0.5.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/jazzsequence/Address-Book.git",
-                "reference": "d6df18678561c24e7eb69ece749fb374506548b2"
+                "reference": "8794eb94b3c54dd0bbc7ea27c4a4d26fce12816c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/jazzsequence/Address-Book/zipball/d6df18678561c24e7eb69ece749fb374506548b2",
-                "reference": "d6df18678561c24e7eb69ece749fb374506548b2",
+                "url": "https://api.github.com/repos/jazzsequence/Address-Book/zipball/8794eb94b3c54dd0bbc7ea27c4a4d26fce12816c",
+                "reference": "8794eb94b3c54dd0bbc7ea27c4a4d26fce12816c",
                 "shasum": ""
             },
             "require": {
@@ -1099,9 +1099,9 @@
             "description": "A WordPress plugin for storing and maintaining addresses.",
             "support": {
                 "issues": "https://github.com/jazzsequence/Address-Book/issues",
-                "source": "https://github.com/jazzsequence/Address-Book/tree/0.4.0"
+                "source": "https://github.com/jazzsequence/Address-Book/tree/0.5.0"
             },
-            "time": "2026-09-09T22:13:04+00:00"
+            "time": "2026-12-19T17:23:12+00:00"
         },
         {
             "name": "jazzsequence/dashboard-changelog",
